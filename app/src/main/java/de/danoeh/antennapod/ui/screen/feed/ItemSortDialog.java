@@ -2,6 +2,9 @@ package de.danoeh.antennapod.ui.screen.feed;
 
 import android.app.Dialog;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -55,6 +58,17 @@ public class ItemSortDialog extends BottomSheetDialogFragment {
             SortDialogItemActiveBinding item = SortDialogItemActiveBinding.inflate(
                     getLayoutInflater(), viewBinding.gridLayout, false);
             item.button.setText(title);
+            int hint = getDirectionHint(sortOrder);
+            if (hint != 0) {
+                // Podjebcast: say in words what the arrow means
+                String titleText = getString(title);
+                SpannableString text = new SpannableString(titleText + "\n" + getString(hint));
+                text.setSpan(new RelativeSizeSpan(0.8f), titleText.length() + 1, text.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                item.button.setSingleLine(false);
+                item.button.setMaxLines(2);
+                item.button.setText(text);
+            }
             SortOrder other;
             if (ascending == descending) {
                 other = ascending;
@@ -87,6 +101,37 @@ public class ItemSortDialog extends BottomSheetDialogFragment {
     }
 
     protected void onSelectionChanged() {
+    }
+
+    private static int getDirectionHint(SortOrder order) {
+        switch (order) {
+            case DATE_NEW_OLD:
+                return R.string.sort_hint_newest_first;
+            case DATE_OLD_NEW:
+                return R.string.sort_hint_oldest_first;
+            case EPISODE_TITLE_A_Z:
+            case FEED_TITLE_A_Z:
+            case EPISODE_FILENAME_A_Z:
+                return R.string.sort_hint_a_z;
+            case EPISODE_TITLE_Z_A:
+            case FEED_TITLE_Z_A:
+            case EPISODE_FILENAME_Z_A:
+                return R.string.sort_hint_z_a;
+            case DURATION_SHORT_LONG:
+                return R.string.sort_hint_shortest_first;
+            case DURATION_LONG_SHORT:
+                return R.string.sort_hint_longest_first;
+            case SIZE_SMALL_LARGE:
+                return R.string.sort_hint_smallest_first;
+            case SIZE_LARGE_SMALL:
+                return R.string.sort_hint_largest_first;
+            case SMART_SHUFFLE_OLD_NEW:
+                return R.string.sort_hint_older_first;
+            case SMART_SHUFFLE_NEW_OLD:
+                return R.string.sort_hint_newer_first;
+            default:
+                return 0;
+        }
     }
 
     @NonNull

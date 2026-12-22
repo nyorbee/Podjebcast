@@ -486,6 +486,16 @@
   <string name="about_pref">O aplikacji</string>
     <string name="podjebcast_source">Kod źródłowy Podjebcast</string>
     <string name="podjebcast_website">Strona autora</string>
+    <string name="sort_hint_newest_first">najnowsze na górze</string>
+    <string name="sort_hint_oldest_first">najstarsze na górze</string>
+    <string name="sort_hint_a_z">A → Z</string>
+    <string name="sort_hint_z_a">Z → A</string>
+    <string name="sort_hint_shortest_first">najkrótsze na górze</string>
+    <string name="sort_hint_longest_first">najdłuższe na górze</string>
+    <string name="sort_hint_smallest_first">najmniejsze na górze</string>
+    <string name="sort_hint_largest_first">największe na górze</string>
+    <string name="sort_hint_older_first">starsze na górze</string>
+    <string name="sort_hint_newer_first">nowsze na górze</string>
     <string name="podjebcast_based_on">Oparte na AntennaPod</string>
     <string name="podjebcast_about_short">Oparte na AntennaPod · GNU GPL v3</string>
     <string name="podjebcast_based_on_sum">Podjebcast to zmodyfikowana wersja AntennaPod. Copyright © twórcy AntennaPod, zmiany © 2026 nyorbee. Wolne oprogramowanie na licencji GNU GPL v3, bez żadnej gwarancji. Dzięki wszystkim twórcom AntennaPod!</string>
