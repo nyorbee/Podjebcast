@@ -15,7 +15,7 @@ android {
         // Podjebcast: own app ID, so it can be installed next to AntennaPod
         applicationId "pl.nyorbee.podjebcast"
         versionCode 3130005
-        versionName "1.3 (AntennaPod 3.13.0)"
+        versionName "1.2.2 (AntennaPod 3.13.0)"
     }
 
     signingConfigs {
