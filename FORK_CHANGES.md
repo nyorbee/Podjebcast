@@ -19,6 +19,21 @@ goes into a release.
 6. Bump versionName to the new base, e.g. `"1.3 (AntennaPod 3.14.0)"`, versionCode above the old one.
 7. Build `freeRelease`, test the checklist at the bottom, then tag the release.
 
+## Watch out when merging (easy to lose)
+
+- **Spin-off check in `MainPreferencesFragment.java`**: upstream hides the "Project" settings and shows a red
+  "based on AntennaPod" notice when the package name is not theirs (package hash check). We removed it and replaced it
+  with our own About/license info. If upstream changes that block, it must not come back.
+- **Translations**: "AntennaPod" is replaced by "Podjebcast" in all 45 translated `values-*/strings.xml` (texts only, keys unchanged).
+  Upstream translation updates bring the old name back: re-run the replacement after the merge
+  (only in texts, never in string names such as `antennapod_version`, `antennapod_echo`).
+- **Polish texts for our own features** live in `values-pl/strings.xml` (sorting, rewind steps, widget, manual order …).
+  Upstream only edits translations via Weblate, so conflicts there mean: keep their new strings and ours.
+- **Database**: we added no database columns; manual subscription order is a preference (`prefManualFeedOrder`),
+  `FeedOrder.MANUAL` uses code 4 – check upstream did not take 4 for something else.
+- **Preference keys** are part of the settings backup – never rename ours (listed under Playback below).
+- **App ID** (`pl.nyorbee.podjebcast`) and provider authority in `app/build.gradle` – upstream edits of these lines must not win.
+
 ---
 
 ## Identity and build
@@ -32,7 +47,10 @@ goes into a release.
 | User-Agent `Podjebcast/<version>` | `ClientConfigurator.java`, `net/common/.../UserAgentInterceptor.java` |
 | "AntennaPod" → "Podjebcast" in texts, file names (backup `PodjebcastBackup-…`, OPML/HTML export, `PodjebcastEcho.png`, clipboard labels, feed repair messages) | `ui/i18n/.../values*/strings.xml`, `DatabaseExporter.java`, `AutomaticDatabaseExportWorker.java`, `OpmlWriter.java`, `html-export-template.html`, `ImportExportPreferencesFragment.java`, `FinalShareScreen.java`, `CoverFragment.java`, `ShownotesWebView.java`, `FeedDatabaseWriter.java` |
 | Rating dialog removed | `MainActivity.java` |
-| Links to AntennaPod forum / contribute removed, bug report adjusted | `MainPreferencesFragment.java`, `BugReportFragment.java`, `BugReportViewModel.java` |
+| Spin-off package check + red notice removed, links to AntennaPod forum / contribute removed | `MainPreferencesFragment.java` |
+| Bug report: issues go to github.com/nyorbee/Podjebcast, "Podjebcast version" in the report | `BugReportFragment.java`, `BugReportViewModel.java` |
+| HTML export: own title, icon from our repo, link to our GitHub | `html-export-template.html` |
+| "AntennaPod" → "Podjebcast" in all translations (texts only) | `ui/i18n/src/main/res/values-*/strings.xml` (45 files) |
 | Build tools: AGP 9.5.3, Gradle 9.6.0, daemon JVM | `gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`, `gradle/gradle-daemon-jvm.properties` |
 | Ignored build outputs (`app/free/`, `app/play/`, `*.patch`) | `.gitignore` |
 
@@ -40,7 +58,7 @@ goes into a release.
 
 | Change | Files |
 |---|---|
-| "Created by IT Guy" banner (left half → Facebook, right half → GitHub), author's website, source code link, copyright + GPL-3.0 summary, AntennaPod contributors, privacy policy | `AboutFragment.java`, `CreatedBannerPreference.java`, `about_created_banner.xml`, `created_banner_half_highlight.xml`, `drawable-nodpi/created.png`, `preferences_about.xml`, `licenses.xml` |
+| "Created by IT Guy" banner (left half → Facebook, right half → GitHub), author's website (itguy.com.pl), source code link, "Based on AntennaPod" link, copyright + GPL-3.0 summary, AntennaPod contributors, privacy policy link → our `PRIVACY.md`, Podjebcast entry in licenses | `AboutFragment.java`, `CreatedBannerPreference.java`, `about_created_banner.xml`, `created_banner_half_highlight.xml`, `drawable-nodpi/created.png`, `preferences_about.xml`, `licenses.xml` |
 | English README with credits and license; original kept | `README.md`, `README-AntennaPod.md`, `PRIVACY.md`, `docs/podjebcast-icon.png`, `docs/podjebcast-widget.png` |
 | This file | `FORK_CHANGES.md` |
 
@@ -48,12 +66,13 @@ goes into a release.
 
 | Change | Files |
 |---|---|
+| New preference keys (keep the names, they are in backups): `prefAutoRewind`, `prefAutoRewindSteps` (default `1:0.8;60:3;1440:10;20`), `prefRewindAfterInterruption`, `prefContinueQueueAfterNonQueueEpisode`, `prefMarkPlayedRemovesFromQueue`, `prefManualFeedOrder` | `UserPreferences.java` |
 | Rewind after pause: automatic / off / fixed 3–30 s | `UserPreferences.java`, `RewindAfterPauseUtils.java`, `PlaybackPreferencesFragment.java`, `preferences_playback.xml`, `ui/preferences/.../arrays.xml` |
 | Editable steps of the automatic rewind | `AutoRewindStepsDialog.java`, `UserPreferences.java`, `RewindAfterPauseUtils.java` |
 | Separate switch for the short rewind after interruptions | `Media3PlaybackService.java`, `UserPreferences.java`, `preferences_playback.xml` |
 | Continue with the first queue episode after an episode outside the queue (option) | `PodDBAdapter.getNextInQueue(item, fallbackToFirst)`, `DBReader.java`, `UserPreferences.shouldContinueQueueAfterNonQueueEpisode()` |
 | "Mark as played" removes from the queue (option) | `DBWriter.java`, `UserPreferences.shouldMarkPlayedRemoveFromQueue()` |
-| **Fix:** rewind after pause applied twice | `MediaLibrarySessionCallback.java`, `Media3PlaybackService.java` |
+| **Fix:** rewind after pause applied twice – removed from `MediaLibrarySessionCallback`, applied only in `Media3PlaybackService.play()` | `MediaLibrarySessionCallback.java`, `Media3PlaybackService.java` |
 | **Fix:** notifications during a pause moved the position back | `Media3PlaybackService.java` |
 | **Fix:** rewind no longer goes back into a skipped intro | `SkipUtils.java`, `RewindAfterPauseUtils.java` |
 | **Fix:** continuous playback stopped when the finished episode was no longer in the queue | `PodDBAdapter.java`, `DBReader.java` |
@@ -63,8 +82,8 @@ goes into a release.
 
 | Change | Files |
 |---|---|
-| Wider drag area in the queue (28dp handle) | `feeditemlist_item.xml`, `QueueRecyclerAdapter.java`, `EpisodeItemListAdapter.java` |
-| Manual order of subscriptions (`FeedOrder.MANUAL`), drag in list and grid, arrange mode with "Done" | `FeedOrder.java`, `DBReader.java`, `UserPreferences.getManualFeedOrder()`, `FeedSortDialog.java`, `SubscriptionFragment.java`, `SubscriptionsRecyclerAdapter.java`, `menu/subscriptions.xml` |
+| Wider drag area in the queue (28dp handle + whole strip left of the cover starts dragging) | `feeditemlist_item.xml`, `QueueRecyclerAdapter.java`, `EpisodeItemListAdapter.java` |
+| Manual order of subscriptions (`FeedOrder.MANUAL` = 4), menu entry "Manual order", drag in list and grid, arrange mode with "Done" Snackbar | `FeedOrder.java`, `DBReader.java`, `UserPreferences.getManualFeedOrder()`, `FeedSortDialog.java`, `SubscriptionFragment.java`, `SubscriptionsRecyclerAdapter.java`, `menu/subscriptions.xml` |
 | "Number of columns" renamed to "Layout" | `strings.xml`, `menu/subscriptions.xml` |
 | Episode titles in lists: up to 3 lines instead of 2, no hyphenation (no "pod-cast" breaks) (1.2.5) | `ui/common/src/main/res/values/styles.xml` (`AntennaPod.TextView.FeedListItemPrimaryTitle`), `EpisodeItemViewHolder.java` (`HYPHENATION_FREQUENCY_NONE`) |
 | Sort dialogs: direction chosen with labelled buttons (Newest / Oldest, A → Z / Z → A …) instead of an arrow (1.2.4) | `ItemSortDialog.java`, `sort_dialog.xml`, strings `sort_dir_*` |
