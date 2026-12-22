@@ -56,12 +56,14 @@ public abstract class UpNextWidgetUpdater {
             cachedUpNext = null;
         }
         final WidgetUpdater.WidgetState state = lastState;
-        if (state == null) {
-            return;
-        }
         for (int id : UpNextWidget.getWidgetIds(context)) {
             if (!UpNextWidget.isScrollable(context, id)) {
-                new Thread(() -> update(context.getApplicationContext(), state)).start();
+                if (state == null) {
+                    // Nothing drawn by this process yet (e.g. the app was restarted in the background)
+                    WidgetUpdaterWorker.enqueueWork(context);
+                } else {
+                    new Thread(() -> update(context.getApplicationContext(), state)).start();
+                }
                 return;
             }
         }
