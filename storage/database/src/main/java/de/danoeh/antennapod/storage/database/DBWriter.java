@@ -662,6 +662,13 @@ public class DBWriter {
             adapter.setFeedItemsRead(played, resetMediaPosition, items);
             adapter.close();
             EventBus.getDefault().post(new FeedItemEvent(items, true));
+            if (played == FeedItem.PLAYED && UserPreferences.shouldMarkPlayedRemoveFromQueue()) {
+                long[] ids = new long[items.size()];
+                for (int i = 0; i < items.size(); i++) {
+                    ids[i] = items.get(i).getId();
+                }
+                removeQueueItemSynchronous(null, false, ids);
+            }
         });
     }
 

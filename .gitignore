@@ -33,3 +33,8 @@ gradle.properties
 .kotlin
 .claude
 .cursor
+
+# Podjebcast: build outputs and local files
+app/free/
+app/play/
+*.patch

@@ -17,6 +17,13 @@ import de.danoeh.antennapod.storage.preferences.UserPreferences;
 
 public class FeedSortDialog {
     public static void showDialog(Context context) {
+        showDialog(context, null);
+    }
+
+    /**
+     * @param onManualOrder called when "manual order" is chosen, to let the user arrange the podcasts
+     */
+    public static void showDialog(Context context, Runnable onManualOrder) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
         dialog.setTitle(context.getString(R.string.sort));
         dialog.setNegativeButton(android.R.string.cancel, (d, listener) -> d.dismiss());
@@ -28,12 +35,17 @@ public class FeedSortDialog {
 
         String[] items = context.getResources().getStringArray(R.array.nav_drawer_feed_order_options);
         dialog.setSingleChoiceItems(items, selectedIndex, (d, which) -> {
+            FeedOrder chosen = FeedOrder.fromOrdinal(Integer.parseInt(entryValues.get(which)));
             if (selectedIndex != which) {
-                UserPreferences.setFeedOrder(FeedOrder.fromOrdinal(Integer.parseInt(entryValues.get(which))));
+                UserPreferences.setFeedOrder(chosen);
                 //Update subscriptions
                 EventBus.getDefault().post(new FeedItemEvent(Collections.emptyList(), true));
             }
             d.dismiss();
+            if (chosen == FeedOrder.MANUAL && onManualOrder != null) {
+                // Choosing "manual order" (again) starts arranging the subscriptions
+                onManualOrder.run();
+            }
         });
         dialog.show();
     }

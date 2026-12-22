@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <libraries>
     <library
+        name="Podjebcast"
+        author="nyorbee (IT Guy)"
+        website="https://github.com/nyorbee/Podjebcast"
+        license="GPL-3.0"
+        licenseText="LICENSE.txt" />
+    <library
         name="AntennaPod"
         author="The AntennaPod team"
         website="https://github.com/AntennaPod/AntennaPod"

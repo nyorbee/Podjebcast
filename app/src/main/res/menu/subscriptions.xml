@@ -20,6 +20,10 @@
             android:title="@string/sort"
             custom:showAsAction="never" />
     <item
+            android:id="@+id/subscriptions_manual_order"
+            android:title="@string/manual_feed_order_title"
+            custom:showAsAction="never" />
+    <item
             android:id="@+id/subscriptions_counter"
             android:title="@string/pref_nav_drawer_feed_counter_title"
             custom:showAsAction="never" />

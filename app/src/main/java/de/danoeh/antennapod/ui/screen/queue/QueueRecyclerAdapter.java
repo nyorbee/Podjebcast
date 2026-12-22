@@ -42,12 +42,27 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
             holder.dragHandle.setVisibility(View.GONE);
             holder.dragHandle.setOnTouchListener(null);
             holder.coverHolder.setOnTouchListener(null);
+            holder.container.setOnTouchListener(null);
         } else {
             holder.dragHandle.setVisibility(View.VISIBLE);
             holder.dragHandle.setOnTouchListener((v1, event) -> {
                 if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                     Log.d(TAG, "startDrag()");
                     swipeActions.startDrag(holder);
+                }
+                return false;
+            });
+            // Podjebcast: the whole strip left of the cover (padding + handle) starts dragging too
+            holder.container.setOnTouchListener((v1, event) -> {
+                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    boolean isLtr = holder.itemView.getLayoutDirection() == View.LAYOUT_DIRECTION_LTR;
+                    boolean inStrip = isLtr
+                            ? event.getX() < holder.coverHolder.getLeft()
+                            : event.getX() > holder.coverHolder.getRight();
+                    if (inStrip) {
+                        Log.d(TAG, "startDrag() from left strip");
+                        swipeActions.startDrag(holder);
+                    }
                 }
                 return false;
             });
@@ -68,6 +83,7 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
         if (inActionMode()) {
             holder.dragHandle.setOnTouchListener(null);
             holder.coverHolder.setOnTouchListener(null);
+            holder.container.setOnTouchListener(null);
         }
 
         holder.isInQueue.setVisibility(View.GONE);

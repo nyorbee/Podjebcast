@@ -930,5 +930,5 @@
     <string name="echo_thanks_we_are_glad_new">올해 함께하게 되어서!\n\n다른 앱에서 옮겨오셨든 저희와 팟캐스트를 처음 시작하셨든, 만나 뵙게 되어 반갑습니다!</string>
     <string name="echo_thanks_now_favorite">이제 즐겨 들은 팟캐스트를 살펴보겠습니다…</string>
     <string name="echo_share_heading">내가 즐겨 들은 팟캐스트</string>
-    <string name="echo_share">팟캐스트로 돌아본 나의 %d년. #AntennaPodEcho</string>
+    <string name="echo_share">팟캐스트로 돌아본 나의 %d년. #PodjebcastEcho</string>
 </resources>

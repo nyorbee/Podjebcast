@@ -32,12 +32,12 @@
 
             <ImageView
                 android:id="@+id/drag_handle"
-                android:layout_width="16dp"
+                android:layout_width="28dp"
                 android:layout_height="match_parent"
                 android:importantForAccessibility="no"
-                android:scaleType="fitCenter"
+                android:scaleType="centerInside"
                 android:paddingStart="0dp"
-                android:paddingEnd="4dp"
+                android:paddingEnd="8dp"
                 app:srcCompat="?attr/dragview_background" />
 
         </LinearLayout>

@@ -94,6 +94,28 @@
         <item>2</item>
     </string-array>
 
+    <string-array name="auto_rewind_options">
+        <item>@string/pref_auto_rewind_auto</item>
+        <item>@string/pref_auto_rewind_off</item>
+        <item>3 s</item>
+        <item>5 s</item>
+        <item>10 s</item>
+        <item>15 s</item>
+        <item>20 s</item>
+        <item>30 s</item>
+    </string-array>
+
+    <string-array name="auto_rewind_values">
+        <item>auto</item>
+        <item>0</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+    </string-array>
+
     <string-array name="smart_mark_as_played_values">
         <item>0</item>
         <item>15</item>
@@ -215,12 +237,14 @@
         <item>@string/drawer_feed_order_alphabetical</item>
         <item>@string/drawer_feed_order_last_update</item>
         <item>@string/drawer_feed_order_most_played</item>
+        <item>@string/drawer_feed_order_manual</item>
     </string-array>
     <string-array name="nav_drawer_feed_order_values">
         <item>0</item>
         <item>1</item>
         <item>2</item>
         <item>3</item>
+        <item>4</item>
     </string-array>
 
     <string-array name="nav_drawer_feed_counter_options">

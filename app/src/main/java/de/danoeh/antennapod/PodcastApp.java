@@ -28,6 +28,12 @@ public class PodcastApp extends Application {
             Log.d(TAG, e.getMessage());
         }
 
+        try {
+            EventBus.getDefault().register(new UpNextWidgetEventListener(this));
+        } catch (EventBusException e) {
+            Log.d(TAG, e.getMessage());
+        }
+
         DynamicColors.applyToActivitiesIfAvailable(this);
         ClientConfigurator.initialize(this);
         PreferenceUpgrader.checkUpgrades(this);

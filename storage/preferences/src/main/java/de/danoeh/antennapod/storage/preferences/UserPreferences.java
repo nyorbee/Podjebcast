@@ -123,6 +123,14 @@ public abstract class UserPreferences {
     public static final String PREF_PLAYBACK_SKIP_SILENCE = "prefSkipSilence";
     private static final String PREF_FAST_FORWARD_SECS = "prefFastForwardSecs";
     private static final String PREF_REWIND_SECS = "prefRewindSecs";
+    public static final String PREF_AUTO_REWIND = "prefAutoRewind";
+    public static final String PREF_MARK_PLAYED_REMOVES_FROM_QUEUE = "prefMarkPlayedRemovesFromQueue";
+    public static final String PREF_CONTINUE_QUEUE_AFTER_NON_QUEUE = "prefContinueQueueAfterNonQueueEpisode";
+    public static final String PREF_AUTO_REWIND_STEPS = "prefAutoRewindSteps";
+    /** "pauseMinutes:rewindSeconds;...;rewindSecondsForLongerPauses" - AntennaPod defaults. */
+    public static final String DEFAULT_AUTO_REWIND_STEPS = "1:0.8;60:3;1440:10;20";
+    public static final String PREF_REWIND_AFTER_INTERRUPTION = "prefRewindAfterInterruption";
+    private static final String PREF_MANUAL_FEED_ORDER = "prefManualFeedOrder";
     private static final String PREF_QUEUE_LOCKED = "prefQueueLocked";
 
     // Experimental
@@ -432,6 +440,161 @@ public abstract class UserPreferences {
 
     public static int getSmartMarkAsPlayedSecs() {
         return Integer.parseInt(prefs.getString(PREF_SMART_MARK_AS_PLAYED_SECS, "30"));
+    }
+
+    /**
+     * Automatic rewind after pause: -1 = automatic (depends on pause length), 0 = off,
+     * otherwise number of seconds to always rewind.
+     */
+    public static int getAutoRewindSecs() {
+        String value = prefs.getString(PREF_AUTO_REWIND, "auto");
+        if ("auto".equals(value)) {
+            return -1;
+        }
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /**
+     * Podjebcast: steps of the automatic rewind. Index 0..n-1 = pause thresholds in minutes,
+     * returned as {thresholdsMinutes, rewindSeconds} where rewindSeconds has one more entry.
+     */
+    public static double[][] getAutoRewindSteps() {
+        double[][] steps = parseAutoRewindSteps(prefs.getString(PREF_AUTO_REWIND_STEPS, DEFAULT_AUTO_REWIND_STEPS));
+        if (steps == null) {
+            steps = parseAutoRewindSteps(DEFAULT_AUTO_REWIND_STEPS);
+        }
+        return steps;
+    }
+
+    public static void setAutoRewindSteps(double[] thresholdsMinutes, double[] rewindSeconds) {
+        prefs.edit().putString(PREF_AUTO_REWIND_STEPS, formatAutoRewindSteps(thresholdsMinutes, rewindSeconds))
+                .apply();
+    }
+
+    public static long[] getAutoRewindPauseThresholdsMs() {
+        double[] minutes = getAutoRewindSteps()[0];
+        long[] result = new long[minutes.length];
+        for (int i = 0; i < minutes.length; i++) {
+            result[i] = Math.round(minutes[i] * 60_000.0);
+        }
+        return result;
+    }
+
+    public static long[] getAutoRewindAmountsMs() {
+        double[] seconds = getAutoRewindSteps()[1];
+        long[] result = new long[seconds.length];
+        for (int i = 0; i < seconds.length; i++) {
+            result[i] = Math.round(seconds[i] * 1000.0);
+        }
+        return result;
+    }
+
+    /**
+     * @return null if the text is not valid (thresholds must be positive and ascending, rewinds 0..600 s)
+     */
+    public static double[][] parseAutoRewindSteps(String text) {
+        if (text == null) {
+            return null;
+        }
+        try {
+            String[] parts = text.trim().split(";");
+            if (parts.length < 2) {
+                return null;
+            }
+            double[] thresholds = new double[parts.length - 1];
+            double[] rewinds = new double[parts.length];
+            for (int i = 0; i < parts.length - 1; i++) {
+                String[] pair = parts[i].split(":");
+                if (pair.length != 2) {
+                    return null;
+                }
+                thresholds[i] = Double.parseDouble(pair[0].trim());
+                rewinds[i] = Double.parseDouble(pair[1].trim());
+            }
+            rewinds[parts.length - 1] = Double.parseDouble(parts[parts.length - 1].trim());
+            for (int i = 0; i < thresholds.length; i++) {
+                if (thresholds[i] <= 0 || (i > 0 && thresholds[i] <= thresholds[i - 1])) {
+                    return null;
+                }
+            }
+            for (double rewind : rewinds) {
+                if (rewind < 0 || rewind > 600) {
+                    return null;
+                }
+            }
+            return new double[][]{thresholds, rewinds};
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    public static String formatAutoRewindSteps(double[] thresholdsMinutes, double[] rewindSeconds) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < thresholdsMinutes.length; i++) {
+            sb.append(formatNumber(thresholdsMinutes[i])).append(':').append(formatNumber(rewindSeconds[i]))
+                    .append(';');
+        }
+        sb.append(formatNumber(rewindSeconds[rewindSeconds.length - 1]));
+        return sb.toString();
+    }
+
+    public static String formatNumber(double value) {
+        if (value == Math.rint(value)) {
+            return String.valueOf((long) value);
+        }
+        return String.valueOf(value);
+    }
+
+    /**
+     * Small rewind when playback continues after a short interruption (e.g. a notification sound).
+     * Independent of the automatic rewind after pause.
+     */
+    /**
+     * Podjebcast: when an episode that is not in the queue ends, continue with the first queue episode.
+     */
+    public static boolean shouldContinueQueueAfterNonQueueEpisode() {
+        return prefs.getBoolean(PREF_CONTINUE_QUEUE_AFTER_NON_QUEUE, true);
+    }
+
+    public static boolean shouldRewindAfterInterruption() {
+        return prefs.getBoolean(PREF_REWIND_AFTER_INTERRUPTION, true);
+    }
+
+    /**
+     * Feed IDs in the order chosen by the user (for the manual subscription order).
+     */
+    public static List<Long> getManualFeedOrder() {
+        List<Long> ids = new ArrayList<>();
+        String value = prefs.getString(PREF_MANUAL_FEED_ORDER, "");
+        for (String part : value.split(",")) {
+            try {
+                if (!part.trim().isEmpty()) {
+                    ids.add(Long.parseLong(part.trim()));
+                }
+            } catch (NumberFormatException e) {
+                // ignore broken entry
+            }
+        }
+        return ids;
+    }
+
+    public static void setManualFeedOrder(List<Long> feedIds) {
+        StringBuilder builder = new StringBuilder();
+        for (Long id : feedIds) {
+            if (builder.length() > 0) {
+                builder.append(',');
+            }
+            builder.append(id);
+        }
+        prefs.edit().putString(PREF_MANUAL_FEED_ORDER, builder.toString()).apply();
+    }
+
+    public static boolean shouldMarkPlayedRemoveFromQueue() {
+        return prefs.getBoolean(PREF_MARK_PLAYED_REMOVES_FROM_QUEUE, false);
     }
 
     public static boolean shouldDeleteRemoveFromQueue() {

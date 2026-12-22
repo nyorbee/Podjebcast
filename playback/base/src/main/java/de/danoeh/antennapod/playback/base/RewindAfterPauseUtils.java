@@ -21,8 +21,61 @@ public abstract class RewindAfterPauseUtils {
     /**
      * @param currentPosition  current position in a media file in ms
      * @param lastPlayedTimeStatistics  timestamp when was media paused
+     * @param fixedRewindSecs  user setting: negative = automatic (depends on pause length),
+     *                         0 = no rewind, positive = always rewind this many seconds
      * @return  new rewinded position for playback in milliseconds
      */
+    public static int calculatePositionWithRewind(int currentPosition, long lastPlayedTimeStatistics,
+                                                  int fixedRewindSecs) {
+        if (fixedRewindSecs < 0) {
+            return calculatePositionWithRewind(currentPosition, lastPlayedTimeStatistics);
+        } else if (fixedRewindSecs == 0 || currentPosition <= 0 || lastPlayedTimeStatistics <= 0) {
+            return currentPosition;
+        }
+        return Math.max(currentPosition - (int) TimeUnit.SECONDS.toMillis(fixedRewindSecs), 0);
+    }
+
+    /**
+     * Like {@link #calculatePositionWithRewind(int, long, int)}, but the automatic mode uses the given steps.
+     *
+     * @param pauseThresholdsMs ascending pause lengths (ms) separating the steps
+     * @param rewindsMs         rewind (ms) for each step, length = pauseThresholdsMs.length + 1;
+     *                          rewindsMs[i] is used for pauses up to pauseThresholdsMs[i], the last one for longer
+     */
+    public static int calculatePositionWithRewind(int currentPosition, long lastPlayedTimeStatistics,
+                                                  int fixedRewindSecs, long[] pauseThresholdsMs,
+                                                  long[] rewindsMs) {
+        if (fixedRewindSecs >= 0) {
+            return calculatePositionWithRewind(currentPosition, lastPlayedTimeStatistics, fixedRewindSecs);
+        }
+        return calculatePositionWithSteps(currentPosition, lastPlayedTimeStatistics, pauseThresholdsMs, rewindsMs);
+    }
+
+    /**
+     * Automatic rewind with custom steps (see above).
+     */
+    public static int calculatePositionWithSteps(int currentPosition, long lastPlayedTimeStatistics,
+                                                 long[] pauseThresholdsMs, long[] rewindsMs) {
+        if (pauseThresholdsMs == null || rewindsMs == null || rewindsMs.length != pauseThresholdsMs.length + 1) {
+            return calculatePositionWithRewind(currentPosition, lastPlayedTimeStatistics);
+        }
+        if (currentPosition <= 0 || lastPlayedTimeStatistics <= 0) {
+            return currentPosition;
+        }
+        long elapsedTime = System.currentTimeMillis() - lastPlayedTimeStatistics;
+        if (elapsedTime <= 0) {
+            return currentPosition;
+        }
+        long rewindTime = rewindsMs[rewindsMs.length - 1];
+        for (int i = 0; i < pauseThresholdsMs.length; i++) {
+            if (elapsedTime <= pauseThresholdsMs[i]) {
+                rewindTime = rewindsMs[i];
+                break;
+            }
+        }
+        return Math.max(currentPosition - (int) rewindTime, 0);
+    }
+
     public static int calculatePositionWithRewind(int currentPosition, long lastPlayedTimeStatistics) {
         if (currentPosition > 0 && lastPlayedTimeStatistics > 0) {
             long elapsedTime = System.currentTimeMillis() - lastPlayedTimeStatistics;

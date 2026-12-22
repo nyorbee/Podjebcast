@@ -1072,14 +1072,22 @@ public class PodDBAdapter {
     }
 
     public Cursor getNextInQueue(final FeedItem item) {
+        return getNextInQueue(item, true);
+    }
+
+    /**
+     * @param fallbackToFirst If the item is not in the queue (anymore), return the first queue item
+     *                        instead of nothing.
+     */
+    public Cursor getNextInQueue(final FeedItem item, boolean fallbackToFirst) {
         final String query = "SELECT " + KEYS_FEED_ITEM_WITHOUT_DESCRIPTION + ", " + KEYS_FEED_MEDIA
                 + " FROM " + TABLE_NAME_QUEUE
                 + " INNER JOIN " + TABLE_NAME_FEED_ITEMS
                 + " ON " + SELECT_KEY_ITEM_ID + " = " + TABLE_NAME_QUEUE + "." + KEY_FEEDITEM
                 +  JOIN_FEED_ITEM_AND_MEDIA
-                + " WHERE Queue.ID > (SELECT Queue.ID FROM Queue WHERE Queue.FeedItem = "
+                + " WHERE Queue.ID > COALESCE((SELECT Queue.ID FROM Queue WHERE Queue.FeedItem = "
                 +  item.getId()
-                + ")"
+                + ")" + (fallbackToFirst ? ", -1)" : ", " + Long.MAX_VALUE + ")")
                 + " ORDER BY Queue.ID"
                 + " LIMIT 1";
         return db.rawQuery(query, null);

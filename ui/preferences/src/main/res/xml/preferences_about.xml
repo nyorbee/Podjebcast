@@ -4,6 +4,23 @@
 
     <Preference
             android:layout="@layout/about_teaser"/>
+    <de.danoeh.antennapod.ui.preferences.screen.about.CreatedBannerPreference
+            android:key="about_created_by"/>
+    <Preference
+            android:key="about_website"
+            android:icon="@drawable/ic_open_in_new"
+            android:summary="itguy.com.pl"
+            android:title="@string/podjebcast_website"/>
+    <Preference
+            android:key="about_podjebcast_source"
+            android:icon="@drawable/ic_open_in_new"
+            android:summary="github.com/nyorbee/Podjebcast"
+            android:title="@string/podjebcast_source"/>
+    <Preference
+            android:key="about_based_on"
+            android:icon="@drawable/ic_info"
+            android:summary="@string/podjebcast_based_on_sum"
+            android:title="@string/podjebcast_based_on"/>
     <Preference
             android:key="about_version"
             android:title="@string/antennapod_version"
@@ -17,7 +34,7 @@
     <Preference
             android:key="about_privacy_policy"
             android:icon="@drawable/ic_policy"
-            android:summary="www.antennapod.org/privacy"
+            android:summary="github.com/nyorbee/Podjebcast/blob/main/PRIVACY.md"
             android:title="@string/privacy_policy"/>
     <Preference
             android:key="about_licenses"

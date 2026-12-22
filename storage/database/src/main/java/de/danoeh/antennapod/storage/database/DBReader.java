@@ -29,6 +29,7 @@ import de.danoeh.antennapod.storage.database.mapper.ChapterCursor;
 import de.danoeh.antennapod.storage.database.mapper.DownloadResultCursor;
 import de.danoeh.antennapod.storage.database.mapper.FeedCursor;
 import de.danoeh.antennapod.storage.database.mapper.FeedItemCursor;
+import de.danoeh.antennapod.storage.preferences.UserPreferences;
 
 /**
  * Provides methods for reading data from the AntennaPod database.
@@ -415,7 +416,8 @@ public final class DBReader {
         Log.d(TAG, "getNextInQueue() called with: " + "itemId = [" + item.getId() + "]");
         PodDBAdapter adapter = PodDBAdapter.getInstance();
         adapter.open();
-        try (FeedItemCursor cursor = new FeedItemCursor(adapter.getNextInQueue(item))) {
+        try (FeedItemCursor cursor = new FeedItemCursor(adapter.getNextInQueue(item,
+                UserPreferences.shouldContinueQueueAfterNonQueueEpisode()))) {
             List<FeedItem> list = extractItemlistFromCursor(cursor);
             if (!list.isEmpty()) {
                 FeedItem nextItem = list.get(0);
@@ -729,6 +731,26 @@ public final class DBReader {
                     } else {
                         return 1;
                     }
+                };
+                break;
+            case MANUAL:
+                final List<Long> manualOrder = UserPreferences.getManualFeedOrder();
+                final Map<Long, Integer> manualIndex = new HashMap<>();
+                for (int i = 0; i < manualOrder.size(); i++) {
+                    manualIndex.put(manualOrder.get(i), i);
+                }
+                comparator = (lhs, rhs) -> {
+                    int indexLhs = manualIndex.containsKey(lhs.getId()) ? manualIndex.get(lhs.getId())
+                            : Integer.MAX_VALUE;
+                    int indexRhs = manualIndex.containsKey(rhs.getId()) ? manualIndex.get(rhs.getId())
+                            : Integer.MAX_VALUE;
+                    if (indexLhs != indexRhs) {
+                        return Integer.compare(indexLhs, indexRhs);
+                    }
+                    // Feeds not ordered yet (e.g. new subscriptions) go to the end, alphabetically
+                    String t1 = lhs.getTitle() != null ? lhs.getTitle() : "";
+                    String t2 = rhs.getTitle() != null ? rhs.getTitle() : "";
+                    return t1.compareToIgnoreCase(t2);
                 };
                 break;
             default:

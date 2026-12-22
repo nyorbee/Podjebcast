@@ -32,6 +32,7 @@ public class SubscriptionsRecyclerAdapter extends SelectableAdapter<Subscription
     private List<Feed> listItems;
     private Map<Long, Integer> feedCounters;
     private int columnCount = 3;
+    private boolean arrangeMode = false;
 
     public SubscriptionsRecyclerAdapter(MainActivity mainActivity) {
         super(mainActivity);
@@ -43,6 +44,29 @@ public class SubscriptionsRecyclerAdapter extends SelectableAdapter<Subscription
 
     public void setColumnCount(int columnCount) {
         this.columnCount = columnCount;
+    }
+
+    /** Podjebcast: in arrange mode a long press drags the podcast instead of selecting it. */
+    public void setArrangeMode(boolean arrangeMode) {
+        this.arrangeMode = arrangeMode;
+        notifyDataSetChanged();
+    }
+
+    public boolean isArrangeMode() {
+        return arrangeMode;
+    }
+
+    public void moveItem(int from, int to) {
+        if (from < 0 || to < 0 || from >= listItems.size() || to >= listItems.size()) {
+            return;
+        }
+        listItems.add(to, listItems.remove(from));
+        notifyItemMoved(from, to);
+    }
+
+    /** Feeds in the order they are shown now. */
+    public List<Feed> getItems() {
+        return new ArrayList<>(listItems);
     }
 
     public Object getItem(int position) {
@@ -97,6 +121,13 @@ public class SubscriptionsRecyclerAdapter extends SelectableAdapter<Subscription
         }
         animateCardMargin(holder, cardMargin);
 
+        if (arrangeMode) {
+            // Long press is handled by the ItemTouchHelper of the fragment (drag)
+            holder.itemView.setOnLongClickListener(null);
+            holder.itemView.setLongClickable(false);
+            holder.itemView.setOnClickListener(null);
+            return;
+        }
         holder.itemView.setOnLongClickListener(v -> {
             if (!inActionMode()) {
                 startSelectMode(holder.getBindingAdapterPosition());
@@ -184,7 +215,7 @@ public class SubscriptionsRecyclerAdapter extends SelectableAdapter<Subscription
     }
 
     public void setItems(List<Feed> listItems, Map<Long, Integer> feedCounters) {
-        this.listItems = listItems;
+        this.listItems = new ArrayList<>(listItems);
         this.feedCounters = feedCounters;
         notifyDataSetChanged();
     }

@@ -1,44 +1,88 @@
-# AntennaPod
+# Podjebcast
 
-[![GitHub check runs](https://img.shields.io/github/actions/workflow/status/AntennaPod/AntennaPod/checks.yml?branch=develop)](https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop)
-[![License: GPL v3](https://img.shields.io/github/license/AntennaPod/AntennaPod)](https://www.gnu.org/licenses/gpl-3.0)
-[![GitHub Release](https://img.shields.io/github/v/release/AntennaPod/AntennaPod)](https://github.com/AntennaPod/AntennaPod/releases)
-[![https://img.shields.io/github/commits-since/AntennaPod/AntennaPod/latest/develop](https://img.shields.io/github/commits-since/AntennaPod/AntennaPod/latest/develop)](https://github.com/AntennaPod/AntennaPod/commits/develop/)
-[![Translations on Weblate](https://hosted.weblate.org/widget/antennapod/app/svg-badge.svg?native=1)](https://hosted.weblate.org/engage/antennapod/)
-[![Good first issue](https://img.shields.io/github/issues-search?query=repo%3AAntennaPod%2FAntennaPod%20is%3Aopen%20is%3Aissue%20label%3A%22Good%20first%20issue%22&label=Good%20first%20issue&labelColor=grey&color=%235F1984)](https://github.com/AntennaPod/AntennaPod/labels/Good%20first%20issue)
+<img src="docs/podjebcast-icon.png" alt="Podjebcast" width="128">
 
-This is the official repository of AntennaPod, the easy-to-use, flexible and open-source podcast manager for Android.
+**Podjebcast** is my personal fork of [AntennaPod](https://github.com/AntennaPod/AntennaPod) – the great open-source podcast manager for Android – with bug fixes and options I was missing in the original. All credit for the app itself goes to the AntennaPod contributors.
 
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-      alt="Get it on Google Play"
-      height="70">](https://play.google.com/store/apps/details?id=de.danoeh.antennapod)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-      alt="Get it on F-Droid"
-      height="70">](https://f-droid.org/app/de.danoeh.antennapod)
+Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod/AntennaPod/commit/69ed9d182), December 2026).
 
-<img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/00.png" alt="Screenshot 0" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/01.png" alt="Screenshot 1" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/02.png" alt="Screenshot 2" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/03.png" alt="Screenshot 3" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/04.png" alt="Screenshot 4" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/05.png" alt="Screenshot 5" height="200">
+## Changes compared to AntennaPod
 
+### Playback (Settings → Playback)
+- **Rewind after pause** – choose automatic, off, or a fixed 3 / 5 / 10 / 15 / 20 / 30 s.
+- **Automatic rewind steps** – in automatic mode you set how far to rewind for which pause length. Defaults are AntennaPod's: pause up to 1 min → 0.8 s, up to 60 min → 3 s, up to 1 day → 10 s, longer → 20 s. A "Defaults" button restores them.
+- **Rewind after interruption** – separate switch for the short rewind after a notification sound or a call. Works independently of the rewind after pause (also when that one is off).
+- **Continue with queue after other episodes** – when an episode that is not in the queue ends, playback continues with the first episode of the queue (can be turned off).
+- **Marking as played removes from queue** – a manual "Mark as played" takes the episode out of the queue right away.
 
-## Feedback
-You can use the [AntennaPod Forum](https://forum.antennapod.org/) for discussions about the app or just podcasting in general.
+### Queue
+- **Easier dragging** – wider drag handle; dragging starts anywhere in the strip left of the cover.
 
-Bug reports and feature requests can be submitted [here](https://github.com/AntennaPod/AntennaPod/issues) (please read the [instructions](https://github.com/AntennaPod/AntennaPod/blob/develop/CONTRIBUTING.md) on how to report a bug and how to submit a feature request first!).
+### Subscriptions
+- **Manual order** – menu ⋮ → **Arrange subscriptions** (or Sort → Manual order), then long-press a podcast and drag it to a new place – in list and in grid layout. "Done" finishes arranging. Inside an open folder (tag) only its podcasts are rearranged, the others keep their places.
+- The menu entry "Number of columns" is now called **Layout**.
 
-We also hold regular community calls to discuss anything AntennaPod-related. [Come join the next call](https://forum.antennapod.org/t/monthly-community-call/1869)!
+### "Podjebcast – queue" widget
 
-## Help to test AntennaPod
-AntennaPod has many users and we don't want them to run into trouble when we add a new feature. It's important that we have a significant group test our app, so that we know all possible combinations of phones, Android versions and use cases work as expected. Check out our wiki on how to join our [Beta testing program](https://antennapod.org/documentation/general/beta)! If a bug is reported during the beta period, chances are high that it will be fixed before the upcoming stable version. If it is reported later, fixing might take another full beta cycle. So definitely let us know if something is not right.
+<img src="docs/podjebcast-widget.png" alt="Podjebcast – queue widget" width="360">
 
-## License
+A new widget (AntennaPod's player widget is still there, unchanged):
+- at the top: cover, title, time left and ⏪ ▶ ⏩ buttons,
+- below: the next episodes in the queue with thumbnail, title, duration (or time left) and a ▶ button,
+- **▶ next to an episode** plays it right away, **tapping the row** opens the queue,
+- the list updates itself whenever the queue changes.
 
-AntennaPod is licensed under the GNU General Public License (GPL-3.0). You can find the license text in the [LICENSE](https://github.com/AntennaPod/AntennaPod/blob/develop/LICENSE) file.
+Settings when adding the widget (and later: long-press the widget → reconfigure):
+- **Scrollable list** – all next episodes, or only as many as fit,
+- background **opacity** 0–100 %,
+- **button color** (e.g. `#2196F3`) and optionally **titles in the same color**,
+- **button background** – dark tiles, or no tiles with bigger outline icons (fits minimalist themes).
 
-## Translating AntennaPod
+### Backup
+- **Database export** and **automatic backup** now also store **all settings** in the file, and import restores them. Not included: sync login and password, the sync state of this device, and widget settings. A Podjebcast backup can still be imported into AntennaPod (the settings are just ignored).
 
-If you want to translate AntennaPod into another language, you can visit our [Weblate page](https://hosted.weblate.org/projects/antennapod/).
+### Bug fixes
+- The rewind after pause is no longer applied twice (it could rewind much further than it should).
+- Notifications during a pause no longer move the episode back.
+- The rewind doesn't go back into the intro when skipping the intro is set ([AntennaPod #8848](https://github.com/AntennaPod/AntennaPod/issues/8848)).
+- If the finished episode is no longer in the queue, continuous playback doesn't stop – it continues with the first episode of the queue.
+- After playback stops, the button shows "play" instead of "pause".
 
+### Name and look
+- Name **Podjebcast**, application ID `pl.nyorbee.podjebcast`, own pixel-art icon.
+- "AntennaPod" replaced with "Podjebcast" in the app's texts.
+- **About** screen: "Created by IT Guy" banner, link to this fork's source code and a note that the app is based on AntennaPod (GPL-3.0).
+- **Report bug** leads to [this repository's issues](https://github.com/nyorbee/Podjebcast/issues).
+- Removed: the "rate the app" dialog and the links to the AntennaPod forum and "Contribute" page (the AntennaPod team doesn't support this version – please report problems here, not to them).
 
-## Building AntennaPod
+## Installing and moving over from AntennaPod
 
-You can build AntennaPod just like any other Android project. Refer to the [instructions](https://github.com/AntennaPod/AntennaPod/blob/develop/CONTRIBUTING.md) for more details.
+Ready-made APK files are under [Releases](https://github.com/nyorbee/Podjebcast/releases). Podjebcast has its own application ID, so it installs **next to** AntennaPod.
 
+1. In AntennaPod: **Settings → Import/Export → Database export**.
+2. In AntennaPod, log out of synchronization and turn off automatic refresh/download and resuming on headphone/Bluetooth reconnect – so the two apps don't get in each other's way.
+3. In Podjebcast: **Settings → Import/Export → Database import** (subscriptions, queue, history, positions).
+4. Downloaded files don't move over (they live in AntennaPod's private folder) – download the queued episodes again.
+5. Log in to synchronization again and set your options (an AntennaPod backup has no settings).
+6. Make a database export in Podjebcast – from now on the backup includes the settings, too.
+
+## Building
+
+Same as AntennaPod: Android Studio, build variant **`freeRelease`** (no Google services; the `play` variant only adds Google Cast). Signing key: *Build → Generate Signed APK* wizard, or `~/.gradle/gradle.properties` (`releaseStoreFile`, `releaseStorePassword`, `releaseKeyAlias`, `releaseKeyPassword`). Updating the app on a phone requires the same signing key.
+
+## Credits and license
+
+Podjebcast exists thanks to **AntennaPod** and its many developers and translators – see [CONTRIBUTORS.md](CONTRIBUTORS.md) and the "AntennaPod contributors" screen in the app. Thank you!
+
+- Copyright © the AntennaPod contributors – original app: [github.com/AntennaPod/AntennaPod](https://github.com/AntennaPod/AntennaPod)
+- Changes © 2026 nyorbee – listed above under [Changes compared to AntennaPod](#changes-compared-to-antennapod); the full history is in the git log of this repository.
+
+Like AntennaPod, Podjebcast is free software under the [GNU General Public License v3](LICENSE), **without any warranty**. The source code of every released APK is available in this repository (each release has a matching tag). Third-party libraries keep their own licenses – listed in the app under About → Licenses.
+
+"AntennaPod" and its logo belong to the AntennaPod project. Podjebcast uses its own name and icon and is **not affiliated with or supported by the AntennaPod team** – please report problems with Podjebcast [here](https://github.com/nyorbee/Podjebcast/issues), not to them.
+
+Privacy: [PRIVACY.md](PRIVACY.md). The original AntennaPod README: [README-AntennaPod.md](README-AntennaPod.md).
+
+---
+
+<sub>Created by IT Guy · [GitHub](https://github.com/nyorbee) · [Facebook](https://www.facebook.com/ajtiguy)</sub>

@@ -56,6 +56,28 @@ public class PlaybackPreferencesFragment extends AnimatedPreferenceFragment {
         }
 
         buildEnqueueLocationPreference();
+        buildAutoRewindStepsPreference();
+    }
+
+    private void buildAutoRewindStepsPreference() {
+        Preference steps = requirePreference(UserPreferences.PREF_AUTO_REWIND_STEPS);
+        ListPreference mode = requirePreference(UserPreferences.PREF_AUTO_REWIND);
+        updateAutoRewindStepsPreference(steps, mode.getValue());
+        mode.setOnPreferenceChangeListener((preference, newValue) -> {
+            updateAutoRewindStepsPreference(steps, String.valueOf(newValue));
+            return true;
+        });
+        steps.setOnPreferenceClickListener(preference -> {
+            AutoRewindStepsDialog.show(requireContext(),
+                    () -> updateAutoRewindStepsPreference(steps, mode.getValue()));
+            return true;
+        });
+    }
+
+    private void updateAutoRewindStepsPreference(Preference steps, String modeValue) {
+        steps.setEnabled(modeValue == null || "auto".equals(modeValue));
+        steps.setSummary(getString(R.string.pref_auto_rewind_steps_sum,
+                AutoRewindStepsDialog.getSummary(requireContext())));
     }
 
     private void buildEnqueueLocationPreference() {

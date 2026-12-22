@@ -61,6 +61,18 @@ public class DatabaseExporter {
                             + ", found: " + tempDbHandle.getVersion());
                 }
             }
+            // Podjebcast: put all settings into the backup, too
+            try (SQLiteDatabase tempDbHandle = SQLiteDatabase.openDatabase(
+                    tempDB.getAbsolutePath(), null, SQLiteDatabase.OPEN_READWRITE)) {
+                SettingsBackup.writeTo(tempDbHandle, context);
+            }
+            for (String suffix : new String[]{"-wal", "-shm", "-journal"}) {
+                // make sure everything is inside the single file that is exported
+                File sidecarFile = new File(tempDB.getAbsolutePath() + suffix);
+                if (sidecarFile.exists()) {
+                    Log.d(TAG, "Leftover " + sidecarFile.getName() + " deleted: " + sidecarFile.delete());
+                }
+            }
             try (InputStream src = new FileInputStream(tempDB)) {
                 return IOUtils.copy(src, outFileStream);
             }
@@ -86,6 +98,12 @@ public class DatabaseExporter {
                 throw new IOException(context.getString(R.string.import_no_downgrade));
             }
             db.close();
+
+            // Podjebcast: restore the settings saved in the backup (if any) and remove them from the database
+            try (SQLiteDatabase writableDb = SQLiteDatabase.openDatabase(tempDB.getAbsolutePath(),
+                    null, SQLiteDatabase.OPEN_READWRITE)) {
+                SettingsBackup.restoreFrom(writableDb, context);
+            }
 
             File currentDB = context.getDatabasePath(PodDBAdapter.DATABASE_NAME);
             if (!currentDB.delete()) {

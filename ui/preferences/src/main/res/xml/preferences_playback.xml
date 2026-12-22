@@ -36,6 +36,22 @@
                 android:key="prefPlaybackRewindDeltaLauncher"
                 android:summary="@string/pref_rewind_sum"
                 android:title="@string/pref_rewind"/>
+        <de.danoeh.antennapod.ui.preferences.preference.MaterialListPreference
+                android:defaultValue="auto"
+                android:entries="@array/auto_rewind_options"
+                android:entryValues="@array/auto_rewind_values"
+                android:key="prefAutoRewind"
+                android:summary="@string/pref_auto_rewind_sum"
+                android:title="@string/pref_auto_rewind_title"/>
+        <Preference
+                android:key="prefAutoRewindSteps"
+                android:title="@string/pref_auto_rewind_steps_title"/>
+        <SwitchPreferenceCompat
+                android:defaultValue="true"
+                android:enabled="true"
+                android:key="prefRewindAfterInterruption"
+                android:summary="@string/pref_rewind_after_interruption_sum"
+                android:title="@string/pref_rewind_after_interruption_title"/>
         <Preference
                 android:key="prefPlaybackSpeedLauncher"
                 android:summary="@string/pref_playback_speed_sum"
@@ -78,6 +94,12 @@
                 android:key="prefFollowQueue"
                 android:summary="@string/pref_followQueue_sum"
                 android:title="@string/pref_followQueue_title"/>
+        <SwitchPreferenceCompat
+                android:defaultValue="true"
+                android:enabled="true"
+                android:key="prefContinueQueueAfterNonQueueEpisode"
+                android:summary="@string/pref_continue_queue_after_non_queue_sum"
+                android:title="@string/pref_continue_queue_after_non_queue_title"/>
         <de.danoeh.antennapod.ui.preferences.preference.MaterialListPreference
                 android:defaultValue="30"
                 android:entries="@array/smart_mark_as_played_values"
@@ -85,6 +107,12 @@
                 android:key="prefSmartMarkAsPlayedSecs"
                 android:summary="@string/pref_smart_mark_as_played_sum"
                 android:title="@string/pref_smart_mark_as_played_title"/>
+        <SwitchPreferenceCompat
+                android:defaultValue="false"
+                android:enabled="true"
+                android:key="prefMarkPlayedRemovesFromQueue"
+                android:summary="@string/pref_mark_played_removes_from_queue_sum"
+                android:title="@string/pref_mark_played_removes_from_queue_title"/>
         <SwitchPreferenceCompat
                 android:defaultValue="true"
                 android:enabled="true"

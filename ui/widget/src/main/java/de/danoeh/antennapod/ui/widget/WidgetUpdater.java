@@ -61,6 +61,13 @@ public abstract class WidgetUpdater {
      * Update the widgets with the given parameters. Must be called in a background thread.
      */
     public static void updateWidget(Context context, WidgetState widgetState) {
+        if (widgetState != null) {
+            try {
+                UpNextWidgetUpdater.update(context, widgetState);
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to update the up next widget", e);
+            }
+        }
         if (!PlayerWidget.isEnabled(context) || widgetState == null) {
             return;
         }

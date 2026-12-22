@@ -40,6 +40,21 @@ public final class SkipUtils {
     }
 
     /**
+     * Makes sure that the automatic rewind does not go back into an intro that is configured to be skipped.
+     */
+    public static long limitRewindToSkipIntro(FeedMedia media, long savedPosition, long rewoundPosition) {
+        if (media.getItem() == null || media.getItem().getFeed() == null
+                || media.getItem().getFeed().getPreferences() == null) {
+            return rewoundPosition;
+        }
+        long skipIntroMs = media.getItem().getFeed().getPreferences().getFeedSkipIntro() * 1000L;
+        if (skipIntroMs > 0 && savedPosition >= skipIntroMs && rewoundPosition < skipIntroMs) {
+            return skipIntroMs;
+        }
+        return rewoundPosition;
+    }
+
+    /**
      * Returns true and notifies the user if the ending should be
      * skipped given the current position, duration and playback speed.
      */

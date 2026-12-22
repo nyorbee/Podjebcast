@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.core.util.Pair;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -21,9 +22,11 @@ import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.snackbar.Snackbar;
 import de.danoeh.antennapod.R;
 import de.danoeh.antennapod.activity.MainActivity;
 import de.danoeh.antennapod.event.FeedItemEvent;
+import de.danoeh.antennapod.model.feed.FeedOrder;
 import de.danoeh.antennapod.event.FeedListUpdateEvent;
 import de.danoeh.antennapod.event.FeedUpdateRunningEvent;
 import de.danoeh.antennapod.model.feed.Feed;
@@ -50,7 +53,10 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Locale;
 
@@ -96,6 +102,7 @@ public class SubscriptionFragment extends Fragment
     private FloatingSelectMenu floatingSelectMenu;
     private RecyclerView.ItemDecoration itemDecoration;
     private List<Feed> feeds;
+    private Snackbar arrangeSnackbar;
     private int stateToShow = Feed.STATE_SUBSCRIBED;
 
     public static SubscriptionFragment newInstance(int state) {
@@ -155,6 +162,7 @@ public class SubscriptionFragment extends Fragment
         setColumnNumber(prefs.getInt(PREF_NUM_COLUMNS, getDefaultNumOfColumns()));
         subscriptionAdapter.setOnSelectModeListener(this);
         subscriptionRecycler.setAdapter(subscriptionAdapter);
+        setupArrangeDrag();
         setupEmptyView();
 
         progressBar = root.findViewById(R.id.progressBar);
@@ -259,7 +267,10 @@ public class SubscriptionFragment extends Fragment
             new SubscriptionsFilterDialog().show(getChildFragmentManager(), "filter");
             return true;
         } else if (itemId == R.id.subscriptions_sort) {
-            FeedSortDialog.showDialog(requireContext());
+            FeedSortDialog.showDialog(requireContext(), this::startArrangeMode);
+            return true;
+        } else if (itemId == R.id.subscriptions_manual_order) {
+            startArrangeMode();
             return true;
         } else if (itemId == R.id.subscriptions_counter) {
             FeedCounterDialog.showDialog(requireContext());
@@ -366,6 +377,123 @@ public class SubscriptionFragment extends Fragment
         if (subscriptionAdapter != null) {
             subscriptionAdapter.endSelectMode();
         }
+        stopArrangeMode();
+    }
+
+    /**
+     * Podjebcast: drag &amp; drop of podcasts (list and grid) while the arrange mode is on.
+     */
+    private void setupArrangeDrag() {
+        ItemTouchHelper touchHelper = new ItemTouchHelper(new ItemTouchHelper.Callback() {
+            @Override
+            public int getMovementFlags(@NonNull RecyclerView recyclerView,
+                                        @NonNull RecyclerView.ViewHolder viewHolder) {
+                if (!subscriptionAdapter.isArrangeMode()) {
+                    return 0;
+                }
+                int dragFlags = ItemTouchHelper.UP | ItemTouchHelper.DOWN
+                        | ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT;
+                return makeMovementFlags(dragFlags, 0);
+            }
+
+            @Override
+            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder from,
+                                  @NonNull RecyclerView.ViewHolder to) {
+                subscriptionAdapter.moveItem(from.getBindingAdapterPosition(), to.getBindingAdapterPosition());
+                return true;
+            }
+
+            @Override
+            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                // not used
+            }
+
+            @Override
+            public boolean isLongPressDragEnabled() {
+                return subscriptionAdapter.isArrangeMode();
+            }
+
+            @Override
+            public boolean isItemViewSwipeEnabled() {
+                return false;
+            }
+
+            @Override
+            public void onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState) {
+                super.onSelectedChanged(viewHolder, actionState);
+                if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && viewHolder != null) {
+                    viewHolder.itemView.setAlpha(0.7f);
+                }
+            }
+
+            @Override
+            public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
+                super.clearView(recyclerView, viewHolder);
+                viewHolder.itemView.setAlpha(1f);
+                saveArrangedOrder();
+            }
+        });
+        touchHelper.attachToRecyclerView(subscriptionRecycler);
+    }
+
+    private void startArrangeMode() {
+        if (subscriptionAdapter == null || subscriptionAdapter.isArrangeMode()) {
+            return;
+        }
+        if (UserPreferences.getFeedOrder() != FeedOrder.MANUAL) {
+            // Start from the order that is shown now
+            UserPreferences.setFeedOrder(FeedOrder.MANUAL);
+            saveArrangedOrder();
+        }
+        subscriptionAdapter.endSelectMode();
+        subscriptionAdapter.setArrangeMode(true);
+        swipeRefreshLayout.setEnabled(false);
+        arrangeSnackbar = Snackbar.make(subscriptionRecycler, R.string.manual_feed_order_hint,
+                Snackbar.LENGTH_INDEFINITE);
+        arrangeSnackbar.setAction(R.string.manual_feed_order_done, v -> stopArrangeMode());
+        arrangeSnackbar.show();
+    }
+
+    private void stopArrangeMode() {
+        if (subscriptionAdapter == null || !subscriptionAdapter.isArrangeMode()) {
+            return;
+        }
+        saveArrangedOrder();
+        subscriptionAdapter.setArrangeMode(false);
+        swipeRefreshLayout.setEnabled(true);
+        if (arrangeSnackbar != null) {
+            arrangeSnackbar.dismiss();
+            arrangeSnackbar = null;
+        }
+        // Update the drawer and other lists
+        EventBus.getDefault().post(new FeedItemEvent(Collections.emptyList(), true));
+    }
+
+    /**
+     * Stores the order shown now. When only a folder (tag) or a filtered part is shown, the podcasts keep
+     * their places in the order of all podcasts, only their order among each other changes.
+     */
+    private void saveArrangedOrder() {
+        if (subscriptionAdapter == null) {
+            return;
+        }
+        List<Feed> shown = subscriptionAdapter.getItems();
+        List<Long> order = new ArrayList<>(UserPreferences.getManualFeedOrder());
+        Set<Long> shownIds = new HashSet<>();
+        for (Feed feed : shown) {
+            shownIds.add(feed.getId());
+            if (!order.contains(feed.getId())) {
+                order.add(feed.getId());
+            }
+        }
+        int next = 0;
+        for (int i = 0; i < order.size() && next < shown.size(); i++) {
+            if (shownIds.contains(order.get(i))) {
+                order.set(i, shown.get(next).getId());
+                next++;
+            }
+        }
+        UserPreferences.setManualFeedOrder(order);
     }
 
     private void loadSubscriptionsAndTags() {

@@ -47,7 +47,7 @@
     <string name="home_continue_title">Kontynuuj słuchanie</string>
     <string name="home_new_title">Sprawdź nowości</string>
     <string name="home_downloads_title">Zarządzaj pobranymi</string>
-    <string name="home_welcome_title">Witamy w AntennaPod!</string>
+    <string name="home_welcome_title">Witamy w Podjebcast!</string>
     <string name="home_welcome_text">Nie subskrybujesz jeszcze żadnych podcastów. Otwórz menu, aby dodać podcasty.</string>
     <string name="notification_permission_denied">Nie udzielono zgody.</string>
     <string name="configure_home">Konfiguruj stronę główną</string>
@@ -60,6 +60,24 @@
     <string name="drawer_feed_order_alphabetical">Sortuj alfabetycznie</string>
     <string name="drawer_feed_order_last_update">Sortuj wg daty publikacji</string>
     <string name="drawer_feed_order_most_played">Sortuj wg liczby odtworzonych odcinków</string>
+    <string name="widget_up_next">Następne w kolejce</string>
+    <string name="upnext_widget_label">Podjebcast – kolejka</string>
+    <string name="upnext_widget_time_left">zostało %1$s</string>
+    <string name="upnext_widget_queue_empty">Kolejka jest pusta</string>
+    <string name="upnext_widget_scrollable_title">Przewijana lista</string>
+    <string name="upnext_widget_scrollable_sum">Włączone: wszystkie następne odcinki, przewijane palcem. Wyłączone: tylko tyle odcinków, ile zmieści się w widgecie.</string>
+    <string name="upnext_widget_icon_color">Kolor przycisków</string>
+    <string name="upnext_widget_color_default">Domyślny</string>
+    <string name="upnext_widget_color_blue">Niebieski</string>
+    <string name="upnext_widget_color_white">Biały</string>
+    <string name="upnext_widget_color_invalid">Zły kolor. Wpisz w formacie #RRGGBB, np. #2196F3.</string>
+    <string name="upnext_widget_title_accent">Tytuły w kolorze przycisków</string>
+    <string name="upnext_widget_button_background_title">Tło przycisków</string>
+    <string name="upnext_widget_button_background_sum">Włączone: ciemne kafelki pod przyciskami. Wyłączone: bez kafelków, większe ikony w obwódce.</string>
+    <string name="drawer_feed_order_manual">Własna kolejność</string>
+    <string name="manual_feed_order_title">Ułóż subskrypcje</string>
+    <string name="manual_feed_order_hint">Przytrzymaj podcast i przeciągnij go w nowe miejsce</string>
+    <string name="manual_feed_order_done">Gotowe</string>
     <string name="drawer_feed_counter_inbox">Liczba odcinków w skrzynce odbiorczej</string>
     <string name="drawer_feed_counter_unplayed">Liczba nieodtworzonych odcinków</string>
     <string name="drawer_feed_counter_downloaded">Liczba pobranych odcinków</string>
@@ -243,10 +261,10 @@
     <string name="download_log_title_unknown">Nieznany tytuł</string>
     <string name="download_type_feed">Kanał</string>
     <string name="download_type_media">Plik multimedialny</string>
-    <string name="no_feed_url_podcast_found_by_search">Zasugerowany podcast nie ma linku RSS, aplikacja AntennaPod znalazła inny podcast, który może pasować</string>
+    <string name="no_feed_url_podcast_found_by_search">Zasugerowany podcast nie ma linku RSS, aplikacja Podjebcast znalazła inny podcast, który może pasować</string>
     <string name="authentication_notification_title">Wymagana autoryzacja</string>
     <string name="confirm_mobile_download_dialog_title">Potwierdź pobieranie przez sieć komórkową</string>
-    <string name="confirm_mobile_download_dialog_message">Pobieranie za pomocą sieci komórkowej jest wyłączone w ustawieniach. AntennaPod może później pobrać odcinek automatycznie, kiedy będzie dostępna sieć Wi-Fi.</string>
+    <string name="confirm_mobile_download_dialog_message">Pobieranie za pomocą sieci komórkowej jest wyłączone w ustawieniach. Podjebcast może później pobrać odcinek automatycznie, kiedy będzie dostępna sieć Wi-Fi.</string>
     <string name="confirm_mobile_download_dialog_message_vpn">- Korzystasz z VPN? Twoja aplikacja VPN udaje sieć komórkową (połączenie taryfowe). Jeśli chcesz naprawić ten problem, skontaktuj się z twórcami aplikacji VPN.\n- Nie korzystasz z VPN? Otwórz ustawienia Wi-Fi w systemie Android i zmień typ sieci Wi-Fi, aby nie była mierzona.</string>
     <string name="confirm_mobile_download_dialog_download_later">Pobierz później</string>
     <string name="confirm_mobile_download_dialog_allow_this_time">Pobierz mimo to</string>
@@ -257,7 +275,7 @@
     <!--Mediaplayer messages-->
   <string name="playback_error_generic">Nie można odtworzyć pliku.\n\n- Spróbuj usunąć i pobrać ponownie odcinek.\n- Sprawdź połączenie sieciowe i upewnij się, że VPN lub strona logowania nie blokują dostępu.\n- Spróbuj przytrzymać dłużej i udostępnić \"Adres URL\" przeglądarce internetowej, aby sprawdzić, czy może być tam odtworzony. Jeśli nie, skontaktuj się z twórcami podcastu.</string>
     <string name="no_media_playing_label">Żadne media nie odtwarzane</string>
-    <string name="unknown_media_key">AntennaPod - Nieznany klawisz: %1$d</string>
+    <string name="unknown_media_key">Podjebcast - Nieznany klawisz: %1$d</string>
     <string name="error_file_not_found">Nie znaleziono pliku</string>
     <string name="no_media_label">Element nie zawiera pliku multimedialnego</string>
     <!--Queue operations-->
@@ -334,8 +352,8 @@
     <string name="pref_auto_delete_title">Automatyczne usuwanie</string>
     <string name="pref_auto_delete_sum">Usuń odcinki kiedy ich odtwarzanie zostanie zakończone lub gdy automatyczne pobieranie wymaga dodatkowej przestrzeni</string>
     <string name="pref_auto_local_delete_title">Automatyczne usuwanie z folderów lokalnych</string>
-    <string name="pref_auto_local_delete_sum">Usuń też pliki dodane za pomocą opcji \"dodaj folder lokalny\". Pamiętaj, że te pliki nie są pobrane przez AntennaPod i nie mogą zostać pobrane ponownie po usunięciu</string>
-    <string name="pref_auto_local_delete_dialog_body">Uwaga! W przypadku folderów lokalnych usunięcie spowoduje skasowanie odcinków z AntennaPod oraz plików z twojego urządzenia. Nie można będzie ich pobrać ponownie za pomocą AntennaPod. Aktywować automatyczne usuwanie?</string>
+    <string name="pref_auto_local_delete_sum">Usuń też pliki dodane za pomocą opcji \"dodaj folder lokalny\". Pamiętaj, że te pliki nie są pobrane przez Podjebcast i nie mogą zostać pobrane ponownie po usunięciu</string>
+    <string name="pref_auto_local_delete_dialog_body">Uwaga! W przypadku folderów lokalnych usunięcie spowoduje skasowanie odcinków z Podjebcast oraz plików z twojego urządzenia. Nie można będzie ich pobrać ponownie za pomocą Podjebcast. Aktywować automatyczne usuwanie?</string>
     <string name="pref_smart_mark_as_played_sum">Oznacz odcinek jako odtworzony, jeśli do końca pozostało mniej niż określona ilość czasu</string>
     <string name="pref_smart_mark_as_played_title">Inteligentnie oznacz jako odtworzone</string>
     <string name="pref_skip_keeps_episodes_sum">Zachowuje pominięte odcinki w kolejce</string>
@@ -357,6 +375,25 @@
     <string name="feed_every_24_hours">Codziennie</string>
     <string name="feed_every_72_hours">Co 3 dni</string>
     <string name="pref_followQueue_title">Odtwarzanie ciągłe</string>
+    <string name="pref_auto_rewind_title">Automatyczne cofanie po pauzie</string>
+    <string name="pref_auto_rewind_sum">O ile cofnąć przy wznowieniu zapauzowanego odcinka</string>
+    <string name="pref_auto_rewind_auto">Automatycznie (zależnie od długości pauzy)</string>
+    <string name="pref_auto_rewind_off">Wyłączone</string>
+    <string name="pref_auto_rewind_steps_title">Progi automatycznego cofania</string>
+    <string name="pref_auto_rewind_steps_sum">Działa, gdy cofanie po pauzie jest ustawione na automatyczne. Teraz: %1$s</string>
+    <string name="pref_auto_rewind_steps_hint">O ile cofnąć w zależności od tego, jak długo trwała pauza. Długości pauz muszą rosnąć z wiersza na wiersz. Można wpisywać ułamki (np. 0,8).</string>
+    <string name="pref_auto_rewind_steps_pause_up_to">Pauza do (min)</string>
+    <string name="pref_auto_rewind_steps_longer">Dłuższa pauza</string>
+    <string name="pref_auto_rewind_steps_rewind">Cofnij (s)</string>
+    <string name="pref_auto_rewind_steps_longer_short">dłużej</string>
+    <string name="pref_auto_rewind_steps_defaults">Domyślne</string>
+    <string name="pref_auto_rewind_steps_invalid">Złe wartości: długości pauz muszą być większe od 0 i rosnąć z wiersza na wiersz, cofanie od 0 do 600 s.</string>
+    <string name="pref_continue_queue_after_non_queue_title">Kolejka po odcinku spoza kolejki</string>
+    <string name="pref_continue_queue_after_non_queue_sum">Gdy skończy się odcinek, którego nie ma w kolejce, odtwórz pierwszy odcinek z kolejki</string>
+    <string name="pref_rewind_after_interruption_title">Cofanie po przerwaniu</string>
+    <string name="pref_rewind_after_interruption_sum">Cofa trochę, gdy odtwarzanie wraca po przerwaniu: ok. sekundę po dźwięku powiadomienia, kilka sekund po rozmowie</string>
+    <string name="pref_mark_played_removes_from_queue_title">Oznaczenie jako odtworzone usuwa z kolejki</string>
+    <string name="pref_mark_played_removes_from_queue_sum">Usuwa odcinek z kolejki, gdy ręcznie oznaczysz go jako odtworzony</string>
     <string name="pref_pauseOnHeadsetDisconnect_title">Rozłączenie słuchawek lub Bluetooth</string>
     <string name="pref_unpauseOnHeadsetReconnect_title">Podłączono ponownie słuchawki</string>
     <string name="pref_unpauseOnBluetoothReconnect_title">Podłączono ponownie Bluetooth</string>
@@ -426,7 +463,7 @@
     <string name="pref_skip_silence_title">Pomiń ciszę w plikach audio</string>
     <string name="behavior">Zachowanie</string>
     <string name="pref_default_page">Domyślna strona</string>
-    <string name="pref_default_page_sum">Ekran wyświetlany po uruchomieniu AntennaPod</string>
+    <string name="pref_default_page_sum">Ekran wyświetlany po uruchomieniu Podjebcast</string>
     <string name="pref_back_button_opens_drawer">Przycisk „Wstecz” otwiera panel nawigacyjny</string>
     <string name="pref_back_button_opens_drawer_summary">Naciśnięcie przycisku „Wstecz” na ekranie głównym otwiera panel nawigacyjny</string>
     <string name="remember_last_page">Zapiętaj ostatnią stronę</string>
@@ -447,15 +484,20 @@
     <string name="episode_information">Informacje o odcinku</string>
     <!--About screen-->
   <string name="about_pref">O aplikacji</string>
-    <string name="antennapod_version">Wersja AntennaPod</string>
-    <string name="contributors">Kontrybutorzy</string>
-    <string name="contributors_summary">Każdy może pomóc ulepszyć AntennaPod - pisząc kod, tłumacząc lub pomagając użytkownikom na forum</string>
+    <string name="podjebcast_source">Kod źródłowy Podjebcast</string>
+    <string name="podjebcast_website">Strona autora</string>
+    <string name="podjebcast_based_on">Oparte na AntennaPod</string>
+    <string name="podjebcast_about_short">Oparte na AntennaPod · GNU GPL v3</string>
+    <string name="podjebcast_based_on_sum">Podjebcast to zmodyfikowana wersja AntennaPod. Copyright © twórcy AntennaPod, zmiany © 2026 nyorbee. Wolne oprogramowanie na licencji GNU GPL v3, bez żadnej gwarancji. Dzięki wszystkim twórcom AntennaPod!</string>
+    <string name="antennapod_version">Wersja Podjebcast</string>
+    <string name="contributors">Twórcy AntennaPod</string>
+    <string name="contributors_summary">Programiści i tłumacze AntennaPod, na których pracy powstał Podjebcast</string>
     <string name="developers">Twórcy</string>
     <string name="translators">Tłumacze</string>
     <string name="special_thanks">Specjalne podziękowania</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="licenses">Licencje</string>
-    <string name="licenses_summary">AntennaPod używa różnego świetnego oprogramowania/bibliotek</string>
+    <string name="licenses_summary">Podjebcast używa różnego świetnego oprogramowania/bibliotek</string>
     <!--Search-->
   <string name="search_status_no_results">Brak wyników</string>
     <string name="type_to_search">Wpisz szukaną frazę</string>
@@ -478,8 +520,8 @@
     <string name="html_export_summary">Pokaż swoje subskrypcje znajomym</string>
     <string name="opml_export_summary">Przenieś swoje subskrypcje do innej aplikacji</string>
     <string name="opml_import_summary">Przenieś swoje subskrypcje z innej aplikacji</string>
-    <string name="database_export_summary">Przenieś subskrypcje, listę odsłuchanych odcinków i kolejkę do AntennaPod na innym urządzeniu</string>
-    <string name="database_import_summary">Importuj bazę danych AntennaPod z innego urządzenia</string>
+    <string name="database_export_summary">Przenieś subskrypcje, przesłuchane odcinki, kolejkę i wszystkie ustawienia do Podjebcast na innym urządzeniu</string>
+    <string name="database_import_summary">Importuj bazę danych Podjebcast (razem z ustawieniami, jeśli kopia je zawiera) z innego urządzenia</string>
     <string name="opml_import_label">Import pliku OMPL</string>
     <string name="opml_add_podcast_label">Importuj listę podcastów (OPML)</string>
     <string name="opml_import_error_no_file">Nie wbrano pliku!</string>
@@ -489,7 +531,7 @@
     <string name="html_export_label">Eksport HTML</string>
     <string name="database_export_label">Eksport bazy danych</string>
     <string name="automatic_database_export_label">Automatyczne eksportowanie bazy danych</string>
-    <string name="automatic_database_export_summary">Stwórz kopię zapasową bazy danych AntennaPod co 3 dni. Zachowaj tylko 5 najnowszych kopii.</string>
+    <string name="automatic_database_export_summary">Co 3 dni twórz kopię zapasową bazy danych i ustawień Podjebcast. Zachowywanych jest 5 ostatnich kopii.</string>
     <string name="database_import_label">Import bazy danych</string>
     <string name="database_import_warning">Import bazy danych nadpisze wszystkie twoje aktualne subskrypcje i historię odtworzeń. Zalecany jest eksport aktualnej bazy danych jako kopia zapasowa. Czy chcesz zamienić?</string>
     <string name="please_wait">Prosimy poczekać…</string>
@@ -497,8 +539,8 @@
     <string name="export_success_title">Eksport zakończony powodzeniem</string>
     <string name="opml_import_ask_read_permission">Dostęp do zewnętrznej pamięci jest potrzebny do odczytywania plików OPML</string>
     <string name="successful_import_label">Import udany</string>
-    <string name="import_ok">Naciśnij OK, aby zrestartować AntennaPod</string>
-    <string name="import_no_downgrade">Baza danych została eksportowana z nowszej wersji AntennaPod. Twoja wersja nie potrafi obsłużyć tego pliku.</string>
+    <string name="import_ok">Naciśnij OK, aby zrestartować Podjebcast</string>
+    <string name="import_no_downgrade">Baza danych została eksportowana z nowszej wersji Podjebcast. Twoja wersja nie potrafi obsłużyć tego pliku.</string>
     <string name="favorites_export_label">Eksport ulubionych</string>
     <string name="favorites_export_summary">Wyeksportuj ulubione do pliku</string>
     <!--Sleep timer-->
@@ -520,12 +562,12 @@
   <string name="synchronization_choose_title">Wybierz dostawcę synchronizacji</string>
     <string name="synchronization_summary_unchoosen">Możesz wybrać synchronizację subskrypcji i stanu odtwarzania odcinków z pomocą kilku dostawców</string>
     <string name="dialog_choose_sync_service_title">Wybierz dostawcę synchronizacji</string>
-    <string name="gpodnet_description">Gpodder.net to serwis open-source do synchronizacji podcastów, który możesz zainstalować na własnym serwerze. Gpodder.net nie jest powiązany z projektem AntennaPod.</string>
-    <string name="synchronization_summary_nextcloud">Gpodder Sync to aplikacja Nextcloud typu open-source, którą możesz łatwo zainstalować na swój serwer. Aplikacja nie jest powiązana z projektem AntennaPod.</string>
+    <string name="gpodnet_description">Gpodder.net to serwis open-source do synchronizacji podcastów, który możesz zainstalować na własnym serwerze. Gpodder.net nie jest powiązany z projektem Podjebcast.</string>
+    <string name="synchronization_summary_nextcloud">Gpodder Sync to aplikacja Nextcloud typu open-source, którą możesz łatwo zainstalować na swój serwer. Aplikacja nie jest powiązana z projektem Podjebcast.</string>
     <string name="synchronization_host_explanation">Możesz wybrać swój własny serwer do synchronizacji. Po zidentyfikowaniu preferowanego serwera synchronizacji, wpisz tutaj jego adres.</string>
     <string name="synchronization_host_label">Adres serwera</string>
     <string name="proceed_to_login_butLabel">Przejdź do logowania</string>
-    <string name="synchronization_nextcloud_authenticate_browser">Zezwól na dostęp w otwartym oknie przeglądarki i wróć do aplikacji AntennaPod.</string>
+    <string name="synchronization_nextcloud_authenticate_browser">Zezwól na dostęp w otwartym oknie przeglądarki i wróć do aplikacji Podjebcast.</string>
     <string name="gpodnetauth_login_butLabel">Login</string>
     <string name="synchronization_credentials_explanation">Podaj dane uwierzytelniające swojego konta na serwerze synchronizacji.</string>
     <string name="gpodnetauth_encryption_warning">Hasło i dane nie są zaszyfrowane!</string>
@@ -534,10 +576,10 @@
     <string name="synchronization_login_butLabel">Zaloguj się</string>
     <string name="synchronization_selectDevice_explanation">Wybierz urządzenie, które zostało utworzone na serwerze synchronizacji lub utwórz nowe.</string>
     <string name="gpodnetauth_device_name">Nazwa urządzenia</string>
-    <string name="gpodnetauth_device_name_default">AntennaPod na %1$s</string>
+    <string name="gpodnetauth_device_name_default">Podjebcast na %1$s</string>
     <string name="gpodnetauth_existing_devices">Istniejące urządzenia</string>
     <string name="gpodnetauth_create_device">Utwórz urządzenie</string>
-    <string name="gpodnetauth_finish_descr">Gratulacje! Twoje konto na gpodder.net jest połączone z urządzeniem. AntennaPod będzie automatycznie synchronizować subskrypcje na urządzeniu z kontem na gpodder.net.</string>
+    <string name="gpodnetauth_finish_descr">Gratulacje! Twoje konto na gpodder.net jest połączone z urządzeniem. Podjebcast będzie automatycznie synchronizować subskrypcje na urządzeniu z kontem na gpodder.net.</string>
     <string name="pref_gpodnet_setlogin_information_title">Zmień informacje logowania</string>
     <string name="pref_gpodnet_setlogin_information_sum">Zmień dane logowania konta gpodder.net.</string>
     <string name="synchronization_sync_changes_title">Synchronizuj teraz</string>
@@ -629,7 +671,7 @@
     <string name="local_folder">Lokalny folder</string>
     <string name="reconnect_local_folder">Połącz ponownie lokalny folder</string>
     <string name="reconnect_local_folder_warning">W przypadku odmowy uprawnień, możesz użyć tej opcji do ponownego połączenia do tego samego folderu lokalnego. Nie wybieraj innego folderu.</string>
-    <string name="local_feed_description">Ten wirtualny podcast został stworzony przez dodanie lokalnego folderu do AntennaPod.</string>
+    <string name="local_feed_description">Ten wirtualny podcast został stworzony przez dodanie lokalnego folderu do Podjebcast.</string>
     <string name="unable_to_start_system_file_manager">Nie można uruchomić menedżera plików</string>
     <string name="filter">Filtruj</string>
     <string name="hide_is_favorite_label">Ulubione</string>
@@ -668,7 +710,7 @@
     <string name="proxy_host_invalid_error">Host nie jest prawidłowym adresem IP albo domeną</string>
     <string name="proxy_port_invalid_error">Błędny port</string>
     <!--Subscriptions fragment-->
-  <string name="subscription_num_columns">Liczba kolumn</string>
+  <string name="subscription_num_columns">Układ</string>
     <string name="subscription_display_list">Lista</string>
     <!--Notification channels-->
   <string name="notification_group_errors">Błędy</string>
@@ -741,7 +783,7 @@
         <item quantity="other">%d dni</item>
     </plurals>
     <string name="auto_enable_label_with_times">Automatycznie aktywuj wyłącznik czasowy kiedy włączysz odtwarzanie pomiędzy %1$s i %2$s</string>
-    <string name="choose_data_directory_message">Wybierz, proszę, bazowy folder dla twoich danych. AntennaPod utworzy konieczne podkatalogi.</string>
+    <string name="choose_data_directory_message">Wybierz, proszę, bazowy folder dla twoich danych. Podjebcast utworzy konieczne podkatalogi.</string>
     <string name="state_deleted_not_subscribed">Jeszcze nie zasubskrybowałeś tego podcastu. Zasubskrybuj za darmo, aby mieć do niego łatwiejszy dostęp i zachować jego historię odtwarzania.</string>
     <string name="download_completed_talkback">Zakończono pobieranie dla %1$s</string>
     <string name="multi_feed_common_tags_info">Tylko zwykłe tagi ze wszystkich zaznaczonych subskrypcji są pokazane. Inne tagi pozostają ukryte.</string>
@@ -833,7 +875,7 @@
     <string name="echo_intro_locally">wygenerowane prywatnie na Twoim urządzeniu</string>
     <string name="echo_hoarder_title">Zastanawialiśmy się również: czy słuchasz podcastów, które subskrybujesz?</string>
     <string name="echo_thanks_now_favorite">Przyjrzyjmy się teraz Twoim ulubionym podcastom…</string>
-    <string name="echo_share">Mój rok %d w podcastach. #AntennaPodEcho</string>
+    <string name="echo_share">Mój rok %d w podcastach. #PodjebcastEcho</string>
     <string name="echo_queue_title_clean">I teraz jest czas na wejście w nowy rok z czystą kartą. Obecnie masz</string>
     <string name="echo_hoarder_subtitle_hoarder">Patrząc na liczby, jest osobą, która lubi chomikować rzeczy</string>
     <string name="echo_thanks_we_are_glad_new">za dołączenie do nas w tym roku!\n\nNiezależnie od tego, czy przeniosłeś się z innej aplikacji, czy zacząłeś swoją przygodę z podcastami z nami: cieszymy się, że Cię mamy!</string>
@@ -874,7 +916,7 @@
         <item quantity="other">Usunięto %d odcinków z kolejki.</item>
     </plurals>
     <string name="transcript_follow_audio_label">Dopasuj do dźwięku</string>
-    <string name="visit_social_interact_confirm_dialog_title">Wychodzisz z aplikacji AntennaPod</string>
+    <string name="visit_social_interact_confirm_dialog_title">Wychodzisz z aplikacji Podjebcast</string>
     <string name="visit_social_interact_confirm_dialog_message">Upewnij się, że strona \"%1$s\" jest bezpieczna.</string>
     <string name="reset_playback_position_label">Zresetuj pozycję odtwarzania</string>
     <string name="no_items_selected_message">Nie zaznaczono żadnego elementu</string>
@@ -919,7 +961,7 @@
         <item quantity="many">%d odcinków oznaczonych jako nieodtworzone.</item>
         <item quantity="other">%d odcinków oznaczonych jako nieodtworzone.</item>
     </plurals>
-    <string name="delete_local_feed_confirmation_dialog_message">Kasowanie usuwa odcinek z AntennaPod i usuwa plik z pamięci urządzenia. Nie można go ponownie pobrać za pomocą AntennaPod.</string>
+    <string name="delete_local_feed_confirmation_dialog_message">Kasowanie usuwa odcinek z Podjebcast i usuwa plik z pamięci urządzenia. Nie można go ponownie pobrać za pomocą Podjebcast.</string>
     <plurals name="mobile_download_notice">
         <item quantity="one">Pobieranie za pomocą danych mobilnych przez następną %d minutę</item>
         <item quantity="few">Pobieranie za pomocą danych mobilnych przez następne %d minuty</item>
@@ -965,7 +1007,7 @@
     <string name="pref_global_default_episode_list_sort_order_title">Domyślne sortowanie</string>
     <string name="pref_global_default_episode_list_sort_order_sum">Wybierz domyślne sortowanie odcinków na ekranie podcastu</string>
     <string name="report_bug_title">Zgłoś błąd</string>
-    <string name="report_bug_message">Przykro słyszeć, że coś nie działa. Doceniamy twój wkład w rozwój AntennaPod. Możesz sprawdzić, na forum lub GitHubie, czy został zaraportowany już ten błąd. Jeżeli nie, daj nam znać, i zajmiemy się tym.</string>
+    <string name="report_bug_message">Przykro słyszeć, że coś nie działa. Doceniamy twój wkład w rozwój Podjebcast. Możesz sprawdzić, na forum lub GitHubie, czy został zaraportowany już ten błąd. Jeżeli nie, daj nam znać, i zajmiemy się tym.</string>
     <string name="report_bug_device_info_title">Urządzenie</string>
     <string name="report_bug_attrib_app_version">Wersja aplikacji</string>
     <string name="report_bug_attrib_android_version">Wersja systemu Android</string>

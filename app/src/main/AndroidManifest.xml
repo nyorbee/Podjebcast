@@ -76,6 +76,14 @@
         <meta-data android:name="com.samsung.android.multidisplay.keep_process_alive" android:value="true"/>
 
         <activity
+            android:name=".activity.WidgetActionActivity"
+            android:noHistory="true"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AntennaPod.Splash.Translucent" />
+
+        <activity
             android:name=".activity.SplashActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:exported="true">

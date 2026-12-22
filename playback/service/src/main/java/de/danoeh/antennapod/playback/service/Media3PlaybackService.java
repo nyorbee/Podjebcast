@@ -171,9 +171,14 @@ public class Media3PlaybackService extends MediaLibraryService {
                 }
 
                 if (currentPlayable != null && !getPlayWhenReady()) {
+                    // The only place where the automatic rewind after a pause is applied
                     long savedPosition = getCurrentPosition();
                     long startPosition = RewindAfterPauseUtils.calculatePositionWithRewind(
-                            (int) savedPosition, currentPlayable.getLastPlayedTimeStatistics());
+                            (int) savedPosition, currentPlayable.getLastPlayedTimeStatistics(),
+                            UserPreferences.getAutoRewindSecs(),
+                            UserPreferences.getAutoRewindPauseThresholdsMs(),
+                            UserPreferences.getAutoRewindAmountsMs());
+                    startPosition = SkipUtils.limitRewindToSkipIntro(currentPlayable, savedPosition, startPosition);
                     if (startPosition != savedPosition) {
                         seekTo(startPosition);
                     }
@@ -360,9 +365,16 @@ public class Media3PlaybackService extends MediaLibraryService {
             } else if (playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
                     && wasTemporarilySuspended && currentPlayable != null) {
                 wasTemporarilySuspended = false;
+                if (!player.getPlayWhenReady() || !UserPreferences.shouldRewindAfterInterruption()) {
+                    // Paused (rewind happens in play()) or rewind after interruption disabled
+                    return;
+                }
                 long savedPosition = player.getCurrentPosition();
-                long startPosition = RewindAfterPauseUtils.calculatePositionWithRewind(
-                        (int) savedPosition, currentPlayable.getLastPlayedTimeStatistics());
+                // Short interruption: uses the first step(s) of the (configurable) automatic rewind
+                long startPosition = RewindAfterPauseUtils.calculatePositionWithSteps(
+                        (int) savedPosition, currentPlayable.getLastPlayedTimeStatistics(),
+                        UserPreferences.getAutoRewindPauseThresholdsMs(),
+                        UserPreferences.getAutoRewindAmountsMs());
                 if (startPosition != savedPosition) {
                     player.seekTo(startPosition);
                 }
@@ -946,6 +958,8 @@ public class Media3PlaybackService extends MediaLibraryService {
                         error -> Log.e(TAG, "Failed to load next queue item", error),
                         () -> {
                             currentPlayable = null;
+                            player.setPlayWhenReady(false);
+                            PlaybackServiceInterface.isPlaying = false;
                             player.stop();
                             player.clearMediaItems();
                             PlaybackPreferences.writeNoMediaPlaying();

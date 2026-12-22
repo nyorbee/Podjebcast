@@ -35,7 +35,8 @@ public class ClientConfigurator {
         }
         try {
             PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-            UserAgentInterceptor.USER_AGENT = "AntennaPod/" + packageInfo.versionName;
+            // Podjebcast: versionName is e.g. "1.0 (AntennaPod 3.13.0)", so servers still see what it is based on
+            UserAgentInterceptor.USER_AGENT = "Podjebcast/" + packageInfo.versionName;
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }

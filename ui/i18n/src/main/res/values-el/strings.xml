@@ -239,10 +239,10 @@
     <string name="download_log_title_unknown">Άγνωστος τίτλος</string>
     <string name="download_type_feed">Τροφοδοσία</string>
     <string name="download_type_media">Αρχείο πολυμέσων</string>
-    <string name="no_feed_url_podcast_found_by_search">Το προτεινόμενο podast δεν διαθέτει κάποιον σύνδεσμο RSS, το AntennaPod βρήκε ένα podcast που θα μπορούσε να ταιριάζει</string>
+    <string name="no_feed_url_podcast_found_by_search">Το προτεινόμενο podast δεν διαθέτει κάποιον σύνδεσμο RSS, το Podjebcast βρήκε ένα podcast που θα μπορούσε να ταιριάζει</string>
     <string name="authentication_notification_title">Απαιτείται έλεγχος ταυτότητας</string>
     <string name="confirm_mobile_download_dialog_title">Επιβεβαίωση λήψης μέσω δεδομένων κινητής τηλεφωνίας</string>
-    <string name="confirm_mobile_download_dialog_message">Η λήψη μέσω δεδομένων κινητής τηλεφωνίας είναι απενεργοποιημένη στις ρυθμίσεις. Το AntennaPod θα κατεβάσει αυτόματα το επεισόδιο αργότερα, όταν συνδεθείτε σε κάποιο δίκτυο Wi-Fi.</string>
+    <string name="confirm_mobile_download_dialog_message">Η λήψη μέσω δεδομένων κινητής τηλεφωνίας είναι απενεργοποιημένη στις ρυθμίσεις. Το Podjebcast θα κατεβάσει αυτόματα το επεισόδιο αργότερα, όταν συνδεθείτε σε κάποιο δίκτυο Wi-Fi.</string>
     <string name="confirm_mobile_download_dialog_message_vpn">- Χρησιμοποιείτε VPN; Η εφαρμογή VPN προσποιείται ότι είναι ένα δίκτυο κινητής τηλεφωνίας (μετρημένη σύνδεση). Αν θέλετε να διορθωθεί αυτό το πρόβλημα, επικοινωνήστε με τους δημιουργούς της εφαρμογής VPN σας.\n- Δεν χρησιμοποιείτε VPN; Ανοίξτε τις ρυθμίσεις Wi-Fi του Android και αλλάξτε τον τύπο του Wi-Fi σας ώστε να μην είναι μετρημένο.</string>
     <string name="confirm_mobile_download_dialog_download_later">Λήψη αργότερα</string>
     <string name="confirm_mobile_download_dialog_allow_this_time">Λήψη τώρα</string>
@@ -253,7 +253,7 @@
     <!--Mediaplayer messages-->
   <string name="playback_error_generic">Δεν ήταν δυνατή η αναπαραγωγή του αρχείου πολυμέσων.\n\n- Δοκιμάστε να διαγράψετε και να κατεβάσετε ξανά το επεισόδιο.\n- Ελέγξτε τη σύνδεσή σας στο δίκτυο και βεβαιωθείτε ότι κανένα VPN ή σελίδα σύνδεσης δεν εμποδίζει την πρόσβαση.\n- Δοκιμάστε να πατήσετε παρατεταμένα και να μοιραστείτε τη «Διεύθυνση πολυμέσων» στο πρόγραμμα περιήγησης στο διαδίκτυο για να δείτε αν μπορεί να αναπαραχθεί εκεί. Αν όχι, επικοινωνήστε με τους δημιουργούς του podcast.</string>
     <string name="no_media_playing_label">Δεν αναπαράγονται πολυμέσα</string>
-    <string name="unknown_media_key">AntennaPod - Άγνωστο πλήκτρο πολυμέσων: %1$d</string>
+    <string name="unknown_media_key">Podjebcast - Άγνωστο πλήκτρο πολυμέσων: %1$d</string>
     <string name="error_file_not_found">Αρχείο δε βρέθηκε</string>
     <string name="no_media_label">Το αντικείμενο δεν περιλαμβάνει ένα αρχείο πολυμέσων</string>
     <!--Queue operations-->
@@ -331,8 +331,8 @@
     <string name="pref_auto_delete_title">Αυτόματη διαγραφή</string>
     <string name="pref_auto_delete_sum">Διαγραφή επεισοδιών μετά την αναπαραγωγή ή όταν η αυτόματη λήψη χρειάζεται χώρο</string>
     <string name="pref_auto_local_delete_title">Αυτόματη διαγραφή από τοπικούς φάκελους</string>
-    <string name="pref_auto_local_delete_sum">Να διαγράφονται επίσης τα αρχεία που προστέθηκαν μέσω της επιλογής \"προσθήκη τοπικού φακέλου\". Λάβετε υπόψη ότι αυτά τα αρχεία δεν έχουν ληφθεί από το AntennaPod και δεν είναι δυνατή η εκ νέου λήψη τους</string>
-    <string name="pref_auto_local_delete_dialog_body">Λάβετε υπόψη ότι για τους τοπικούς φακέλους αυτό θα αφαιρέσει τα επεισόδια από το AntennaPod και θα διαγράψει τα αρχεία πολυμέσων από τον αποθηκευτικό χώρο της συσκευής σας. Δεν μπορούν να ληφθούν ξανά μέσω του AntennaPod. Ενεργοποίηση αυτόματης διαγραφής;</string>
+    <string name="pref_auto_local_delete_sum">Να διαγράφονται επίσης τα αρχεία που προστέθηκαν μέσω της επιλογής \"προσθήκη τοπικού φακέλου\". Λάβετε υπόψη ότι αυτά τα αρχεία δεν έχουν ληφθεί από το Podjebcast και δεν είναι δυνατή η εκ νέου λήψη τους</string>
+    <string name="pref_auto_local_delete_dialog_body">Λάβετε υπόψη ότι για τους τοπικούς φακέλους αυτό θα αφαιρέσει τα επεισόδια από το Podjebcast και θα διαγράψει τα αρχεία πολυμέσων από τον αποθηκευτικό χώρο της συσκευής σας. Δεν μπορούν να ληφθούν ξανά μέσω του Podjebcast. Ενεργοποίηση αυτόματης διαγραφής;</string>
     <string name="pref_smart_mark_as_played_sum">Επισήμανση επεισοδίων ως αναπαραγμένα εάν απομένουν λιγότερα από συγκεκριμένα δευτερόλεπτα</string>
     <string name="pref_smart_mark_as_played_title">Έξυπνη επισήμανση ως αναπαραχθέν</string>
     <string name="pref_skip_keeps_episodes_sum">Διατήρηση επεισοδίων όταν παραλείπονται</string>
@@ -344,7 +344,7 @@
     <string name="downloads_pref">Λήψεις</string>
     <string name="downloads_pref_sum">Ενημέρωση μεσοδιαστημάτων, Δεδομένα κινητής τηλεφωνίας, Αυτόματη λήψη, Αυτόματη διαγραφή</string>
     <string name="feed_refresh_title">Ανανέωση των podcast</string>
-    <string name="feed_refresh_sum">Προσδιορίστε ένα μεσοδιάστημα κατά το οποίο το AntennaPod θα ψάξει αυτόματα για νέα επεισόδια</string>
+    <string name="feed_refresh_sum">Προσδιορίστε ένα μεσοδιάστημα κατά το οποίο το Podjebcast θα ψάξει αυτόματα για νέα επεισόδια</string>
     <string name="feed_refresh_never">Ποτέ</string>
     <string name="feed_every_hour">Κάθε ώρα</string>
     <string name="feed_every_2_hours">Κάθε 2 ώρες</string>
@@ -426,7 +426,7 @@
     <string name="pref_skip_silence_title">Παράλειψη σιωπής στον ήχο</string>
     <string name="behavior">Συμπεριφορά</string>
     <string name="pref_default_page">Προεπιλεγμένη σελίδα</string>
-    <string name="pref_default_page_sum">Η οθόνη που ανοίγει κατά την εκκίνηση του AntennaPod</string>
+    <string name="pref_default_page_sum">Η οθόνη που ανοίγει κατά την εκκίνηση του Podjebcast</string>
     <string name="pref_back_button_opens_drawer">Το κουμπί πίσω ανοίγει το συρτάρι πλοήγησης</string>
     <string name="pref_back_button_opens_drawer_summary">Πατώντας το κουμπί πίσω στην προεπιλεγμένη σελίδα, ανοίγει το συρτάρι πλοήγησης</string>
     <string name="remember_last_page">Απομνημόνευση τελευταίας σελίδας</string>
@@ -447,7 +447,7 @@
     <string name="episode_information">Πληροφορίες επεισοδίου</string>
     <!--About screen-->
   <string name="about_pref">Πληροφορίες</string>
-    <string name="antennapod_version">Έκδοση AntennaPod</string>
+    <string name="antennapod_version">Έκδοση Podjebcast</string>
     <string name="contributors">Συνεισφέροντες</string>
     <string name="contributors_summary">Όλοι μπορούν να βοηθήσουν στη βελτίωση του AntennaPod - με κώδικα, μεταφράσεις ή βοηθώντας τους χρήστες στο φόρουμ μας</string>
     <string name="developers">Προγραμματιστές</string>
@@ -455,7 +455,7 @@
     <string name="special_thanks">Ιδιαίτερες ευχαριστίες</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
     <string name="licenses">Άδειες χρήσης</string>
-    <string name="licenses_summary">Το AntennaPod χρησιμοποιεί άλλο εξαιρετικό λογισμικό</string>
+    <string name="licenses_summary">Το Podjebcast χρησιμοποιεί άλλο εξαιρετικό λογισμικό</string>
     <!--Search-->
   <string name="search_status_no_results">Δεν βρέθηκαν αποτελέσματα</string>
     <string name="type_to_search">Πληκτρολογήστε ένα ερώτημα για αναζήτηση</string>
@@ -478,8 +478,8 @@
     <string name="html_export_summary">Κοινή χρήση των συνδρομών σας με έναν φίλο</string>
     <string name="opml_export_summary">Μεταφορά των συνδρομών σας σε άλλη εφαρμογή podcast</string>
     <string name="opml_import_summary">Εισαγωγή των συνδρομών σας από άλλη εφαρμογή podcast</string>
-    <string name="database_export_summary">Μεταφορά συνδρομών, ακουσμένων επεισοδίων και ουράς στο AntennaPod σε άλλη συσκευή</string>
-    <string name="database_import_summary">Εισαγωγή βάσης δεδομένων AntennaPod από άλλη συσκευή</string>
+    <string name="database_export_summary">Μεταφορά συνδρομών, ακουσμένων επεισοδίων και ουράς στο Podjebcast σε άλλη συσκευή</string>
+    <string name="database_import_summary">Εισαγωγή βάσης δεδομένων Podjebcast από άλλη συσκευή</string>
     <string name="opml_import_label">Εισαγωγή OPML</string>
     <string name="opml_add_podcast_label">Εισαγωγή λίστας podcast (OPML)</string>
     <string name="opml_reader_error">Παρουσιάστηκε σφάλμα κατά την ανάγνωση του αρχείου. Βεβαιωθείτε ότι έχετε επιλέξει ένα αρχείο OPML και ότι το αρχείο είναι έγκυρο.</string>
@@ -490,7 +490,7 @@
     <string name="html_export_label">Εξαγωγή HTML</string>
     <string name="database_export_label">Εξαγωγή βάσης δεδομένων</string>
     <string name="automatic_database_export_label">Αυτόματη εξαγωγή βάσης δεδομένων</string>
-    <string name="automatic_database_export_summary">Δημιουργία αντιγράφου ασφαλείας της βάσης δεδομένων του AntennaPod κάθε 3 ημέρες. Διατήρηση μόνο των 5 πιο πρόσφατων αντιγράφων ασφαλείας.</string>
+    <string name="automatic_database_export_summary">Δημιουργία αντιγράφου ασφαλείας της βάσης δεδομένων του Podjebcast κάθε 3 ημέρες. Διατήρηση μόνο των 5 πιο πρόσφατων αντιγράφων ασφαλείας.</string>
     <string name="automatic_database_export_error">Σφάλμα κατά την αυτόματη δημιουργία αντιγράφου ασφαλείας της βάσης δεδομένων</string>
     <string name="database_import_label">Εισαγωγή βάσης δεδομένων</string>
     <string name="database_import_warning">Η εισαγωγή μιας βάσης δεδομένων θα αντικαταστήσει όλες τις τρέχουσες συνδρομές και το ιστορικό αναπαραγωγής σας. Θα πρέπει να εξαγάγετε την τρέχουσα βάση δεδομένων σας ως αντίγραφο ασφαλείας. Θέλετε να γίνει αντικατάσταση;</string>
@@ -499,8 +499,8 @@
     <string name="export_success_title">Επιτυχής εξαγωγή</string>
     <string name="opml_import_ask_read_permission">Απαιτείται πρόσβαση στον εξωτερικό αποθηκευτικό χώρο για να διαβαστεί το αρχείο OPML</string>
     <string name="successful_import_label">Επιτυχής εισαγωγή</string>
-    <string name="import_ok">Πατήστε OK για επανεκκίνηση του AntennaPod</string>
-    <string name="import_no_downgrade">Αυτή η βάση δεδομένων έχει εξαχθεί με νεότερη έκδοση του AntennaPod. Η τρέχουσα εγκατάστασή σας δεν υποστηρίζει ακόμη τη διαχείριση αυτού του αρχείου.</string>
+    <string name="import_ok">Πατήστε OK για επανεκκίνηση του Podjebcast</string>
+    <string name="import_no_downgrade">Αυτή η βάση δεδομένων έχει εξαχθεί με νεότερη έκδοση του Podjebcast. Η τρέχουσα εγκατάστασή σας δεν υποστηρίζει ακόμη τη διαχείριση αυτού του αρχείου.</string>
     <string name="favorites_export_label">Εξαγωγή αγαπημένων</string>
     <string name="favorites_export_summary">Εξαγωγή αποθηκευμένων αγαπημένων σε αρχείο</string>
     <!--Sleep timer-->
@@ -539,12 +539,12 @@
   <string name="synchronization_choose_title">Επιλογή παρόχου συγχρονισμού</string>
     <string name="synchronization_summary_unchoosen">Μπορείτε να επιλέξετε μεταξύ πολλών παρόχων για να συγχρονίσετε τις συνδρομές και την κατάσταση αναπαραγωγής των επεισοδίων σας</string>
     <string name="dialog_choose_sync_service_title">Επιλογή παρόχου συγχρονισμού</string>
-    <string name="gpodnet_description">Το gpodder.net είναι μια υπηρεσία συγχρονισμού podcast ανοικτού κώδικα, την οποία μπορείτε να εγκαταστήσετε στον δικό σας διακομιστή. Το gpodder.net είναι ανεξάρτητο από το έργο AntennaPod.</string>
-    <string name="synchronization_summary_nextcloud">Το Gpodder Sync είναι μια εφαρμογή ανοικτού κώδικα για το Nextcloud, την οποία μπορείτε να εγκαταστήσετε εύκολα στον δικό σας διακομιστή. Το Gpodder Sync είναι ανεξάρτητο από το έργο AntennaPod.</string>
+    <string name="gpodnet_description">Το gpodder.net είναι μια υπηρεσία συγχρονισμού podcast ανοικτού κώδικα, την οποία μπορείτε να εγκαταστήσετε στον δικό σας διακομιστή. Το gpodder.net είναι ανεξάρτητο από το έργο Podjebcast.</string>
+    <string name="synchronization_summary_nextcloud">Το Gpodder Sync είναι μια εφαρμογή ανοικτού κώδικα για το Nextcloud, την οποία μπορείτε να εγκαταστήσετε εύκολα στον δικό σας διακομιστή. Το Gpodder Sync είναι ανεξάρτητο από το έργο Podjebcast.</string>
     <string name="synchronization_host_explanation">Μπορείτε να επιλέξετε τον δικό σας διακομιστή για συγχρονισμό. Μόλις προσδιορίσετε τον διακομιστή συγχρονισμού που προτιμάτε, εισαγάγετε τη διεύθυνσή του εδώ.</string>
     <string name="synchronization_host_label">Διεύθυνση διακομιστή</string>
     <string name="proceed_to_login_butLabel">Μετάβαση στη σύνδεση</string>
-    <string name="synchronization_nextcloud_authenticate_browser">Παραχωρήστε πρόσβαση χρησιμοποιώντας το πρόγραμμα περιήγησης ιστού που ανοίξατε και επιστρέψτε στο AntennaPod.</string>
+    <string name="synchronization_nextcloud_authenticate_browser">Παραχωρήστε πρόσβαση χρησιμοποιώντας το πρόγραμμα περιήγησης ιστού που ανοίξατε και επιστρέψτε στο Podjebcast.</string>
     <string name="gpodnetauth_login_butLabel">Σύνδεση</string>
     <string name="synchronization_credentials_explanation">Εισαγάγετε τα διαπιστευτήρια του λογαριασμού σας στον διακομιστή συγχρονισμού.</string>
     <string name="gpodnetauth_encryption_warning">Οι κωδικοί πρόσβασης και τα δεδομένα δεν είναι κρυπτογραφημένα!</string>
@@ -553,10 +553,10 @@
     <string name="synchronization_login_butLabel">Σύνδεση</string>
     <string name="synchronization_selectDevice_explanation">Επιλέξτε τη συσκευή που δημιουργήσατε στον διακομιστή συγχρονισμού ή δημιουργήστε μια νέα.</string>
     <string name="gpodnetauth_device_name">Όνομα συσκευής</string>
-    <string name="gpodnetauth_device_name_default">AntennaPod στο %1$s</string>
+    <string name="gpodnetauth_device_name_default">Podjebcast στο %1$s</string>
     <string name="gpodnetauth_existing_devices">Υπάρχουσες συσκευές</string>
     <string name="gpodnetauth_create_device">Δημιουργία συσκευής</string>
-    <string name="gpodnetauth_finish_descr">Συγχαρητήρια! Ο λογαριασμός σας στο gpodder.net συνδέθηκε με τη συσκευή σας. Το AntennaPod θα συγχρονίζει πλέον αυτόματα τις συνδρομές στη συσκευή σας με τον λογαριασμό σας στο gpodder.net.</string>
+    <string name="gpodnetauth_finish_descr">Συγχαρητήρια! Ο λογαριασμός σας στο gpodder.net συνδέθηκε με τη συσκευή σας. Το Podjebcast θα συγχρονίζει πλέον αυτόματα τις συνδρομές στη συσκευή σας με τον λογαριασμό σας στο gpodder.net.</string>
     <string name="pref_gpodnet_setlogin_information_title">Αλλαγή στοιχείων σύνδεσης</string>
     <string name="pref_gpodnet_setlogin_information_sum">Αλλάξτε τα στοιχεία σύνδεσης για τον λογαριασμό σας στο gpodder.net.</string>
     <string name="synchronization_sync_changes_title">Συγχρονισμός τώρα</string>
@@ -573,7 +573,7 @@
     <string name="gpodnetsync_username_characters_error">Τα ονόματα χρήστη επιτρέπεται να περιέχουν μόνο γράμματα, ψηφία, παύλες και κάτω παύλες.</string>
     <!--Directory chooser-->
   <string name="choose_data_directory">Επιλογή φακέλου δεδομένων</string>
-    <string name="choose_data_directory_message">Επιλέξτε τη βάση του φακέλου δεδομένων σας. Το AntennaPod θα δημιουργήσει τους κατάλληλους υποκαταλόγους.</string>
+    <string name="choose_data_directory_message">Επιλέξτε τη βάση του φακέλου δεδομένων σας. Το Podjebcast θα δημιουργήσει τους κατάλληλους υποκαταλόγους.</string>
     <string name="choose_data_directory_available_space">%1$sαπό %2$sελεύθερα</string>
     <!--Rating dialog-->
   <string name="rating_tagline">Από τις %1$s, αναπαραγάγατε %2$s%3$d%4$s ώρες podcast.</string>
@@ -657,7 +657,7 @@
     <string name="local_folder">Τοπικός φάκελος</string>
     <string name="reconnect_local_folder">Επανασύνδεση τοπικού φακέλου</string>
     <string name="reconnect_local_folder_warning">Σε περίπτωση άρνησης αδειών, μπορείτε να το χρησιμοποιήσετε για να συνδεθείτε ξανά στον ίδιο ακριβώς φάκελο. Μην επιλέξετε άλλον φάκελο.</string>
-    <string name="local_feed_description">Αυτό το εικονικό podcast δημιουργήθηκε με την προσθήκη ενός φακέλου στο AntennaPod.</string>
+    <string name="local_feed_description">Αυτό το εικονικό podcast δημιουργήθηκε με την προσθήκη ενός φακέλου στο Podjebcast.</string>
     <string name="unable_to_start_system_file_manager">Δεν είναι δυνατή η εκκίνηση της διαχείρισης αρχείων συστήματος</string>
     <string name="filter">Φίλτρο</string>
     <string name="hide_is_favorite_label">Είναι αγαπημένο</string>
@@ -764,7 +764,7 @@
     <string name="echo_hoarder_comment_clean">Φέτος αναπαραγάγατε επεισόδια από το %1$d%% των %2$d ενεργών συνδρομών σας. Σίγουρα θα σας αρέσει να διατηρείτε και το γραφείο σας καθαρό!</string>
     <string name="echo_thanks_now_favorite">Ας δούμε τώρα τα αγαπημένα σας podcast…</string>
     <string name="echo_share_heading">Τα αγαπημένα μου podcast</string>
-    <string name="echo_share">Η χρονιά μου στα podcast το %d. #AntennaPodEcho</string>
+    <string name="echo_share">Η χρονιά μου στα podcast το %d. #PodjebcastEcho</string>
     <string name="add_feed_label_short">Προσθήκη</string>
     <string name="episodes_label_short">Επεισόδια</string>
     <string name="home_label_short">Αρχική</string>
@@ -832,7 +832,7 @@
     <string name="overflow_more">Περισσότερα</string>
     <string name="statistics_release_next">επόμενο επεισόδιο (εκτίμηση)</string>
     <string name="report_bug_title">Αναφορά σφάλματος</string>
-    <string name="report_bug_message">Λυπούμαστε που κάτι δεν λειτουργεί σωστά. Θα εκτιμούσαμε τη βοήθειά σας για τη βελτίωση του AntennaPod. Ελέγξτε το φόρουμ μας ή το GitHub για να δείτε αν το πρόβλημα έχει ήδη αναφερθεί. Αν όχι, ενημερώστε μας και θα το διερευνήσουμε.</string>
+    <string name="report_bug_message">Λυπούμαστε που κάτι δεν λειτουργεί σωστά. Θα εκτιμούσαμε τη βοήθειά σας για τη βελτίωση του Podjebcast. Ελέγξτε το φόρουμ μας ή το GitHub για να δείτε αν το πρόβλημα έχει ήδη αναφερθεί. Αν όχι, ενημερώστε μας και θα το διερευνήσουμε.</string>
     <string name="report_bug_forum_title">Φόρουμ</string>
     <string name="report_bug_github_title">GitHub</string>
     <string name="pref_global_default_episode_list_sort_order_title">Προεπιλεγμένη σειρά ταξινόμησης</string>
@@ -894,9 +894,9 @@
         <item quantity="other">%d επεισόδια αφαιρέθηκαν από τα αγαπημένα.</item>
     </plurals>
     <string name="visit_social_interact_confirm_dialog_message">Βεβαιωθείτε ότι εμπιστεύεστε την ιστοσελίδα \"%1$s\".</string>
-    <string name="visit_social_interact_confirm_dialog_title">Αποχωρείτε από το AntennaPod</string>
+    <string name="visit_social_interact_confirm_dialog_title">Αποχωρείτε από το Podjebcast</string>
     <string name="reset_playback_position_label">Επαναφορά θέσης αναπαραγωγής</string>
-    <string name="delete_local_feed_confirmation_dialog_message">Η διαγραφή αφαιρεί το επεισόδιο από το AntennaPod και διαγράφει το αρχείο πολυμέσων από τον αποθηκευτικό χώρο της συσκευής σας. Δεν είναι δυνατή η εκ νέου λήψη του μέσω του AntennaPod.</string>
+    <string name="delete_local_feed_confirmation_dialog_message">Η διαγραφή αφαιρεί το επεισόδιο από το Podjebcast και διαγράφει το αρχείο πολυμέσων από τον αποθηκευτικό χώρο της συσκευής σας. Δεν είναι δυνατή η εκ νέου λήψη του μέσω του Podjebcast.</string>
     <string name="download_log_details_human_readable_reason_title">Κατάσταση</string>
     <string name="download_log_details_technical_reason_title">Τεχνικές λεπτομέρειες</string>
     <string name="download_log_open_feed">Άνοιγμα</string>
@@ -950,9 +950,9 @@
     <string name="cover_as_background">Εξώφυλλο ως φόντο</string>
     <string name="wearos_connected_to" tools:ignore="UnusedResources">Συνδέθηκε στο %s</string>
     <string name="wearos_version" tools:ignore="UnusedResources">Έκδοση %s</string>
-    <string name="wearos_phone_not_supported" tools:ignore="UnusedResources">Το τηλέφωνο δεν είναι συμβατό. Βεβαιωθείτε ότι στο τηλέφωνό σας εκτελείτε την πιο πρόσφατη έκδοση του AntennaPod από το Google Play.</string>
+    <string name="wearos_phone_not_supported" tools:ignore="UnusedResources">Το τηλέφωνο δεν είναι συμβατό. Βεβαιωθείτε ότι στο τηλέφωνό σας εκτελείτε την πιο πρόσφατη έκδοση του Podjebcast από το Google Play.</string>
     <string name="wearos_no_items" tools:ignore="UnusedResources">Δεν υπάρχουν στοιχεία</string>
-    <string name="wearos_phone_not_reachable" tools:ignore="UnusedResources">Δεν ήταν δυνατή η σύνδεση με το τηλέφωνο. Βεβαιωθείτε ότι το τηλέφωνό σας βρίσκεται κοντά και ότι το AntennaPod είναι εγκατεστημένο.</string>
+    <string name="wearos_phone_not_reachable" tools:ignore="UnusedResources">Δεν ήταν δυνατή η σύνδεση με το τηλέφωνο. Βεβαιωθείτε ότι το τηλέφωνό σας βρίσκεται κοντά και ότι το Podjebcast είναι εγκατεστημένο.</string>
     <string name="wearos_play_on_phone" tools:ignore="UnusedResources">Αναπαραγωγή στο τηλέφωνο</string>
     <string name="wearos_browse_phone" tools:ignore="UnusedResources">Περιήγηση στο τηλέφωνο</string>
     <string name="wearos_open_on_phone" tools:ignore="UnusedResources">Άνοιγμα στο τηλέφωνο</string>
