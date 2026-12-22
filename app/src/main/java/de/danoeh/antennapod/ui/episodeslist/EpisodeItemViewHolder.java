@@ -70,7 +70,7 @@ public class EpisodeItemViewHolder extends RecyclerView.ViewHolder {
         placeholder = itemView.findViewById(R.id.txtvPlaceholder);
         cover = itemView.findViewById(R.id.imgvCover);
         title = itemView.findViewById(R.id.txtvTitle);
-        title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_FULL);
+        title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
         pubDate = itemView.findViewById(R.id.txtvPubDate);
         position = itemView.findViewById(R.id.txtvPosition);
         duration = itemView.findViewById(R.id.txtvDuration);
