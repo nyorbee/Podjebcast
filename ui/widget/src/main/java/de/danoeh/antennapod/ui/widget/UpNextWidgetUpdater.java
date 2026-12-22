@@ -7,7 +7,9 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
+import android.util.ArrayMap;
 import android.util.Log;
+import android.util.SizeF;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -19,6 +21,7 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import de.danoeh.antennapod.model.feed.FeedItem;
@@ -47,7 +50,13 @@ public abstract class UpNextWidgetUpdater {
     private static long lastMediaId = Long.MIN_VALUE;
     private static WidgetUpdater.WidgetState lastState = null;
     private static final long STATIC_CACHE_MS = 15000;
+    private static final int MAX_STATIC_ROWS = 4;
+    /** Padding (2 x 12dp), header (112dp) and the gap above the list (4dp). */
+    private static final float STATIC_HEADER_DP = 24 + 112 + 4;
+    private static final float STATIC_ROW_DP = 72;
     private static List<FeedItem> cachedUpNext = null;
+    /** Thumbnails of one redraw, so the size variants share the same bitmaps. */
+    private static final Map<Long, Bitmap> thumbnails = new ArrayMap<>();
     private static long cachedUpNextTime = 0;
 
     /** The queue changed: forget the cached rows and redraw widgets that use fixed rows. */
@@ -91,6 +100,9 @@ public abstract class UpNextWidgetUpdater {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         FeedMedia media = state.media;
         lastState = state;
+        synchronized (thumbnails) {
+            thumbnails.clear();
+        }
 
         PendingIntent openApp;
         if (media == null) {
@@ -109,69 +121,22 @@ public abstract class UpNextWidgetUpdater {
 
         for (int id : ids) {
             boolean scrollable = UpNextWidget.isScrollable(context, id);
-            // The fixed variant has no list view at all, so the launcher's swipe gestures keep working on it
-            RemoteViews views = new RemoteViews(context.getPackageName(),
-                    scrollable ? R.layout.upnext_widget : R.layout.upnext_widget_static);
             UpNextWidget.Style style = UpNextWidget.getStyle(context, id);
-            applyHeaderStyle(context, views, style);
-            views.setOnClickPendingIntent(R.id.upnextCover, openApp);
-            views.setOnClickPendingIntent(R.id.upnextAppIcon, openApp);
-
-            if (media != null) {
-                views.setTextViewText(R.id.upnextTitle, media.getEpisodeTitle());
-                views.setViewVisibility(R.id.upnextTimeLeft, View.VISIBLE);
-                views.setTextViewText(R.id.upnextTimeLeft,
-                        getTimeLeftText(context, state.position, state.duration, state.playbackSpeed));
-                if (cover != null) {
-                    views.setImageViewBitmap(R.id.upnextCover, cover);
-                } else {
-                    views.setImageViewResource(R.id.upnextCover, R.mipmap.ic_launcher);
+            if (!scrollable && Build.VERSION.SDK_INT >= 31) {
+                // One variant per number of rows; the launcher shows the biggest one that really fits,
+                // so a row is never cut in half
+                Map<SizeF, RemoteViews> variants = new ArrayMap<>();
+                for (int rows = 0; rows <= MAX_STATIC_ROWS; rows++) {
+                    float heightDp = rows == 0 ? 1f : STATIC_HEADER_DP + rows * STATIC_ROW_DP;
+                    variants.put(new SizeF(1f, heightDp), buildViews(context, state, cover, openApp, id,
+                            false, style, rows));
                 }
-                boolean playing = state.status == PlayerStatus.PLAYING;
-                views.setImageViewResource(R.id.upnextPlay, style.buttonBackground
-                        ? (playing ? R.drawable.upnext_ic_pause : R.drawable.upnext_ic_play)
-                        : (playing ? R.drawable.upnext_ic_pause_outline : R.drawable.upnext_ic_play_outline));
-                views.setContentDescription(R.id.upnextPlay,
-                        context.getString(playing ? R.string.pause_label : R.string.play_label));
-                views.setOnClickPendingIntent(R.id.upnextPlay,
-                        MediaButtonStarter.createPendingIntent(context, Player.COMMAND_PLAY_PAUSE));
-                views.setOnClickPendingIntent(R.id.upnextRewind,
-                        MediaButtonStarter.createPendingIntent(context, Player.COMMAND_SEEK_BACK));
-                views.setOnClickPendingIntent(R.id.upnextForward,
-                        MediaButtonStarter.createPendingIntent(context, Player.COMMAND_SEEK_FORWARD));
+                manager.updateAppWidget(id, new RemoteViews(variants));
             } else {
-                views.setTextViewText(R.id.upnextTitle, context.getString(R.string.no_media_playing_label));
-                views.setViewVisibility(R.id.upnextTimeLeft, View.GONE);
-                views.setImageViewResource(R.id.upnextCover, R.mipmap.ic_launcher);
-                views.setImageViewResource(R.id.upnextPlay, style.buttonBackground
-                        ? R.drawable.upnext_ic_play : R.drawable.upnext_ic_play_outline);
-                views.setOnClickPendingIntent(R.id.upnextPlay, openApp);
-                views.setOnClickPendingIntent(R.id.upnextRewind, openApp);
-                views.setOnClickPendingIntent(R.id.upnextForward, openApp);
+                int rowCount = scrollable ? 0 : getStaticRowCount(manager, id);
+                manager.updateAppWidget(id, buildViews(context, state, cover, openApp, id,
+                        scrollable, style, rowCount));
             }
-
-            views.setInt(R.id.upnextBackground, "setImageAlpha",
-                    Math.round(UpNextWidget.getOpacity(context, id) * 255 / 100f));
-
-            if (scrollable) {
-                // Scrollable list of the next episodes
-                Intent serviceIntent = new Intent(context, UpNextWidgetService.class);
-                serviceIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-                serviceIntent.setData(Uri.parse(serviceIntent.toUri(Intent.URI_INTENT_SCHEME)));
-                views.setRemoteAdapter(R.id.upnextList, serviceIntent);
-                views.setEmptyView(R.id.upnextList, R.id.upnextEmpty);
-                views.setPendingIntentTemplate(R.id.upnextList, createPlayTemplate(context));
-            } else {
-                // Fixed rows: only as many episodes as fit into the widget
-                views.removeAllViews(R.id.upnextStatic);
-                List<FeedItem> upNext = loadUpNextCached(getStaticRowCount(manager, id));
-                for (FeedItem item : upNext) {
-                    views.addView(R.id.upnextStatic, buildStaticRow(context, item, style));
-                }
-                views.setViewVisibility(R.id.upnextEmpty, upNext.isEmpty() ? View.VISIBLE : View.GONE);
-            }
-
-            manager.updateAppWidget(id, views);
         }
 
         long mediaId = media != null ? media.getId() : -1;
@@ -183,6 +148,73 @@ public abstract class UpNextWidgetUpdater {
             }
             UpNextWidget.notifyQueueChanged(context);
         }
+    }
+
+    private static RemoteViews buildViews(Context context, WidgetUpdater.WidgetState state, Bitmap cover,
+                                          PendingIntent openApp, int id, boolean scrollable,
+                                          UpNextWidget.Style style, int rowCount) {
+        FeedMedia media = state.media;
+        RemoteViews views = new RemoteViews(context.getPackageName(),
+                scrollable ? R.layout.upnext_widget : R.layout.upnext_widget_static);
+        applyHeaderStyle(context, views, style);
+        views.setOnClickPendingIntent(R.id.upnextCover, openApp);
+        views.setOnClickPendingIntent(R.id.upnextAppIcon, openApp);
+
+        if (media != null) {
+            views.setTextViewText(R.id.upnextTitle, media.getEpisodeTitle());
+            views.setViewVisibility(R.id.upnextTimeLeft, View.VISIBLE);
+            views.setTextViewText(R.id.upnextTimeLeft,
+                    getTimeLeftText(context, state.position, state.duration, state.playbackSpeed));
+            if (cover != null) {
+                views.setImageViewBitmap(R.id.upnextCover, cover);
+            } else {
+                views.setImageViewResource(R.id.upnextCover, R.mipmap.ic_launcher);
+            }
+            boolean playing = state.status == PlayerStatus.PLAYING;
+            views.setImageViewResource(R.id.upnextPlay, style.buttonBackground
+                    ? (playing ? R.drawable.upnext_ic_pause : R.drawable.upnext_ic_play)
+                    : (playing ? R.drawable.upnext_ic_pause_outline : R.drawable.upnext_ic_play_outline));
+            views.setContentDescription(R.id.upnextPlay,
+                    context.getString(playing ? R.string.pause_label : R.string.play_label));
+            views.setOnClickPendingIntent(R.id.upnextPlay,
+                    MediaButtonStarter.createPendingIntent(context, Player.COMMAND_PLAY_PAUSE));
+            views.setOnClickPendingIntent(R.id.upnextRewind,
+                    MediaButtonStarter.createPendingIntent(context, Player.COMMAND_SEEK_BACK));
+            views.setOnClickPendingIntent(R.id.upnextForward,
+                    MediaButtonStarter.createPendingIntent(context, Player.COMMAND_SEEK_FORWARD));
+        } else {
+            views.setTextViewText(R.id.upnextTitle, context.getString(R.string.no_media_playing_label));
+            views.setViewVisibility(R.id.upnextTimeLeft, View.GONE);
+            views.setImageViewResource(R.id.upnextCover, R.mipmap.ic_launcher);
+            views.setImageViewResource(R.id.upnextPlay, style.buttonBackground
+                    ? R.drawable.upnext_ic_play : R.drawable.upnext_ic_play_outline);
+            views.setOnClickPendingIntent(R.id.upnextPlay, openApp);
+            views.setOnClickPendingIntent(R.id.upnextRewind, openApp);
+            views.setOnClickPendingIntent(R.id.upnextForward, openApp);
+        }
+
+        views.setInt(R.id.upnextBackground, "setImageAlpha",
+                Math.round(UpNextWidget.getOpacity(context, id) * 255 / 100f));
+
+        if (scrollable) {
+            // Scrollable list of the next episodes
+            Intent serviceIntent = new Intent(context, UpNextWidgetService.class);
+            serviceIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            serviceIntent.setData(Uri.parse(serviceIntent.toUri(Intent.URI_INTENT_SCHEME)));
+            views.setRemoteAdapter(R.id.upnextList, serviceIntent);
+            views.setEmptyView(R.id.upnextList, R.id.upnextEmpty);
+            views.setPendingIntentTemplate(R.id.upnextList, createPlayTemplate(context));
+        } else {
+            // Fixed rows: only as many episodes as fit into the widget
+            views.removeAllViews(R.id.upnextStatic);
+            List<FeedItem> upNext = loadUpNextCached(rowCount);
+            for (FeedItem item : upNext) {
+                views.addView(R.id.upnextStatic, buildStaticRow(context, item, style));
+            }
+            views.setViewVisibility(R.id.upnextEmpty, upNext.isEmpty() ? View.VISIBLE : View.GONE);
+        }
+
+        return views;
     }
 
     private static void applyHeaderStyle(Context context, RemoteViews views, UpNextWidget.Style style) {
@@ -240,7 +272,20 @@ public abstract class UpNextWidgetUpdater {
         row.setTextViewText(R.id.upnextItemTitle, item.getTitle());
         row.setTextViewText(R.id.upnextItemDuration, getTimeText(context, media));
         int size = context.getResources().getDimensionPixelSize(R.dimen.upnext_item_cover);
-        Bitmap cover = media != null ? loadCover(context, size, media) : null;
+        Bitmap cover = null;
+        if (media != null) {
+            synchronized (thumbnails) {
+                cover = thumbnails.get(media.getId());
+            }
+            if (cover == null) {
+                cover = loadCover(context, size, media);
+                if (cover != null) {
+                    synchronized (thumbnails) {
+                        thumbnails.put(media.getId(), cover);
+                    }
+                }
+            }
+        }
         if (cover != null) {
             row.setImageViewBitmap(R.id.upnextItemCover, cover);
         } else {
