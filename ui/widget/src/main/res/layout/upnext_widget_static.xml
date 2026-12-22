@@ -28,15 +28,15 @@
 
             <ImageView
                 android:id="@+id/upnextCover"
-                android:layout_width="104dp"
-                android:layout_height="104dp"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
                 android:scaleType="centerCrop"
                 android:importantForAccessibility="no"
                 android:src="@mipmap/ic_launcher" />
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="104dp"
+                android:layout_height="112dp"
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:orientation="vertical">
@@ -90,13 +90,14 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="64dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <ImageButton
                         android:id="@+id/upnextRewind"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="52dp"
                         android:layout_weight="1"
                         android:background="@drawable/upnext_widget_button"
                         android:contentDescription="@string/rewind_label"
@@ -106,11 +107,10 @@
 
                     <ImageButton
                         android:id="@+id/upnextPlay"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:layout_marginStart="6dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_width="80dp"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
                         android:background="@drawable/upnext_widget_button"
                         android:contentDescription="@string/play_label"
                         android:scaleType="fitCenter"
@@ -120,7 +120,7 @@
                     <ImageButton
                         android:id="@+id/upnextForward"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="52dp"
                         android:layout_weight="1"
                         android:background="@drawable/upnext_widget_button"
                         android:contentDescription="@string/fast_forward_label"
@@ -136,7 +136,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="4dp">
 
             <LinearLayout
                 android:id="@+id/upnextStatic"

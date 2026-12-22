@@ -191,9 +191,9 @@ public abstract class UpNextWidgetUpdater {
                 style.buttonBackground ? R.drawable.upnext_ic_replay : R.drawable.upnext_ic_replay_outline);
         views.setImageViewResource(R.id.upnextForward,
                 style.buttonBackground ? R.drawable.upnext_ic_forward : R.drawable.upnext_ic_forward_outline);
-        styleButton(context, views, R.id.upnextRewind, style, 10, 7);
-        styleButton(context, views, R.id.upnextPlay, style, 10, 1);
-        styleButton(context, views, R.id.upnextForward, style, 10, 7);
+        styleButton(context, views, R.id.upnextRewind, style, 12, 8);
+        styleButton(context, views, R.id.upnextPlay, style, 16, 2);
+        styleButton(context, views, R.id.upnextForward, style, 12, 8);
     }
 
     /**
@@ -274,14 +274,14 @@ public abstract class UpNextWidgetUpdater {
         return intent;
     }
 
-    /** How many 76dp rows fit below the header (portrait height of the widget). */
+    /** How many 72dp rows fit below the header (portrait height of the widget). */
     private static int getStaticRowCount(AppWidgetManager manager, int id) {
         int heightDp = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
         if (heightDp <= 0) {
             heightDp = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 180);
         }
-        int available = heightDp - 24 - 104 - 8; // padding, header, gap
-        return Math.max(1, available / 76);
+        int available = heightDp - 24 - 112 - 4; // padding, header, gap
+        return Math.max(1, available / 72);
     }
 
     private static PendingIntent createPlayTemplate(Context context) {
