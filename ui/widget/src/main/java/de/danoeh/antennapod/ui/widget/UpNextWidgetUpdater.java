@@ -106,7 +106,10 @@ public abstract class UpNextWidgetUpdater {
         }
 
         for (int id : ids) {
-            RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.upnext_widget);
+            boolean scrollable = UpNextWidget.isScrollable(context, id);
+            // The fixed variant has no list view at all, so the launcher's swipe gestures keep working on it
+            RemoteViews views = new RemoteViews(context.getPackageName(),
+                    scrollable ? R.layout.upnext_widget : R.layout.upnext_widget_static);
             UpNextWidget.Style style = UpNextWidget.getStyle(context, id);
             applyHeaderStyle(context, views, style);
             views.setOnClickPendingIntent(R.id.upnextCover, openApp);
@@ -148,10 +151,8 @@ public abstract class UpNextWidgetUpdater {
             views.setInt(R.id.upnextBackground, "setImageAlpha",
                     Math.round(UpNextWidget.getOpacity(context, id) * 255 / 100f));
 
-            if (UpNextWidget.isScrollable(context, id)) {
+            if (scrollable) {
                 // Scrollable list of the next episodes
-                views.setViewVisibility(R.id.upnextList, View.VISIBLE);
-                views.setViewVisibility(R.id.upnextStatic, View.GONE);
                 Intent serviceIntent = new Intent(context, UpNextWidgetService.class);
                 serviceIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
                 serviceIntent.setData(Uri.parse(serviceIntent.toUri(Intent.URI_INTENT_SCHEME)));
@@ -160,8 +161,6 @@ public abstract class UpNextWidgetUpdater {
                 views.setPendingIntentTemplate(R.id.upnextList, createPlayTemplate(context));
             } else {
                 // Fixed rows: only as many episodes as fit into the widget
-                views.setViewVisibility(R.id.upnextList, View.GONE);
-                views.setViewVisibility(R.id.upnextStatic, View.VISIBLE);
                 views.removeAllViews(R.id.upnextStatic);
                 List<FeedItem> upNext = loadUpNextCached(getStaticRowCount(manager, id));
                 for (FeedItem item : upNext) {

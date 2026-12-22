@@ -7,6 +7,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Podjebcast: "Pocket Casts style" widget - current episode with big buttons
  * and the list of the next episodes in the queue.
@@ -126,9 +129,22 @@ public class UpNextWidget extends AppWidgetProvider {
             return;
         }
         int[] ids = getWidgetIds(context);
-        if (ids.length > 0) {
-            AppWidgetManager.getInstance(context).notifyAppWidgetViewDataChanged(ids, R.id.upnextList);
-            UpNextWidgetUpdater.onQueueChanged(context);
+        if (ids.length == 0) {
+            return;
         }
+        List<Integer> scrollableIds = new ArrayList<>();
+        for (int id : ids) {
+            if (isScrollable(context, id)) {
+                scrollableIds.add(id);
+            }
+        }
+        if (!scrollableIds.isEmpty()) {
+            int[] listIds = new int[scrollableIds.size()];
+            for (int i = 0; i < listIds.length; i++) {
+                listIds[i] = scrollableIds.get(i);
+            }
+            AppWidgetManager.getInstance(context).notifyAppWidgetViewDataChanged(listIds, R.id.upnextList);
+        }
+        UpNextWidgetUpdater.onQueueChanged(context);
     }
 }
