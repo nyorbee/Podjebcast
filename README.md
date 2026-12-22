@@ -18,6 +18,9 @@ Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod
 ### Queue
 - **Easier dragging** – wider drag handle; dragging starts anywhere in the strip left of the cover.
 
+### Episode lists
+- **Longer titles** – episode titles get up to 3 lines instead of 2, and words are no longer split with a hyphen.
+
 ### Sorting
 - **Clear sort direction** – instead of a small arrow, the chosen sort order shows two labelled buttons for the direction: *Newest / Oldest*, *A → Z / Z → A*, *Shortest / Longest*, *Smallest / Largest* (in every episode list: podcast, queue, inbox, all episodes, downloads).
 

@@ -66,6 +66,7 @@ goes into a release.
 | Wider drag area in the queue (28dp handle) | `feeditemlist_item.xml`, `QueueRecyclerAdapter.java`, `EpisodeItemListAdapter.java` |
 | Manual order of subscriptions (`FeedOrder.MANUAL`), drag in list and grid, arrange mode with "Done" | `FeedOrder.java`, `DBReader.java`, `UserPreferences.getManualFeedOrder()`, `FeedSortDialog.java`, `SubscriptionFragment.java`, `SubscriptionsRecyclerAdapter.java`, `menu/subscriptions.xml` |
 | "Number of columns" renamed to "Layout" | `strings.xml`, `menu/subscriptions.xml` |
+| Episode titles in lists: up to 3 lines instead of 2, no hyphenation (no "pod-cast" breaks) (1.2.5) | `ui/common/src/main/res/values/styles.xml` (`AntennaPod.TextView.FeedListItemPrimaryTitle`) |
 | Sort dialogs: direction chosen with labelled buttons (Newest / Oldest, A → Z / Z → A …) instead of an arrow (1.2.4) | `ItemSortDialog.java`, `sort_dialog.xml`, strings `sort_dir_*` |
 
 ## Queue widget ("Podjebcast – queue")
@@ -94,6 +95,7 @@ goes into a release.
 - [ ] Mark as played removes from queue
 - [ ] Manual subscription order (list + grid)
 - [ ] Sort dialog direction buttons
+- [ ] Long episode titles: 3 lines, words not split
 - [ ] Widget: scrollable and fixed variant, buttons, swipe on home screen
 - [ ] Export database → import on a clean install restores settings
 - [ ] Backup file name `PodjebcastBackup-…`
