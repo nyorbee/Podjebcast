@@ -18,6 +18,9 @@ Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod
 ### Queue
 - **Easier dragging** – wider drag handle; dragging starts anywhere in the strip left of the cover.
 
+### Sorting
+- **Clear sort direction** – instead of a small arrow, the chosen sort order shows two labelled buttons for the direction: *Newest / Oldest*, *A → Z / Z → A*, *Shortest / Longest*, *Smallest / Largest* (in every episode list: podcast, queue, inbox, all episodes, downloads).
+
 ### Subscriptions
 - **Manual order** – menu ⋮ → **Arrange subscriptions** (or Sort → Manual order), then long-press a podcast and drag it to a new place – in list and in grid layout. "Done" finishes arranging. Inside an open folder (tag) only its podcasts are rearranged, the others keep their places.
 - The menu entry "Number of columns" is now called **Layout**.
@@ -27,13 +30,13 @@ Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod
 <img src="docs/podjebcast-widget.png" alt="Podjebcast – queue widget" width="360">
 
 A new widget (AntennaPod's player widget is still there, unchanged):
-- at the top: cover, title, time left and ⏪ ▶ ⏩ buttons,
+- at the top: cover, title, time left and ⏪ ▶ ⏩ buttons with a big play button,
 - below: the next episodes in the queue with thumbnail, title, duration (or time left) and a ▶ button,
 - **▶ next to an episode** plays it right away, **tapping the row** opens the queue,
 - the list updates itself whenever the queue changes.
 
 Settings when adding the widget (and later: long-press the widget → reconfigure):
-- **Scrollable list** – all next episodes, or only as many as fit,
+- **Scrollable list** – all next episodes, or only as many as really fit (the fixed list doesn't block home-screen swipe gestures),
 - background **opacity** 0–100 %,
 - **button color** (e.g. `#2196F3`) and optionally **titles in the same color**,
 - **button background** – dark tiles, or no tiles with bigger outline icons (fits minimalist themes).
