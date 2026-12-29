@@ -99,6 +99,8 @@ public class Media3PlaybackService extends MediaLibraryService {
     private Disposable positionObserverDisposable;
     private Disposable queueLoaderDisposable;
     private Disposable chapterArtworkDisposable;
+    private Disposable episodeArtworkDisposable;
+    private MediaItem episodeArtworkItem;
     private int lastChapterArtworkIndex = -1;
     private long lastPositionSaveTime = 0;
     private String playedMediaId = null;
@@ -475,6 +477,9 @@ public class Media3PlaybackService extends MediaLibraryService {
                 chapterArtworkDisposable.dispose();
             }
             lastChapterArtworkIndex = -1;
+            if (mediaItem != null && mediaItem != episodeArtworkItem) {
+                refreshEpisodeArtwork(mediaItem);
+            }
             if (mediaItem == null) {
                 if (currentPlayable != null
                         && CastPlayerWrapper.hasPlaybackJustFinished(Media3PlaybackService.this)) {
@@ -523,6 +528,10 @@ public class Media3PlaybackService extends MediaLibraryService {
         if (chapterArtworkDisposable != null) {
             chapterArtworkDisposable.dispose();
             chapterArtworkDisposable = null;
+        }
+        if (episodeArtworkDisposable != null) {
+            episodeArtworkDisposable.dispose();
+            episodeArtworkDisposable = null;
         }
         saveCurrentPosition();
         if (loudnessEnhancer != null) {
@@ -656,6 +665,37 @@ public class Media3PlaybackService extends MediaLibraryService {
                         player.replaceMediaItem(player.getCurrentMediaItemIndex(), updatedItem);
                     }
                 }, error -> Log.e(TAG, "Failed to update chapter artwork", error));
+    }
+
+    /**
+     * Podjebcast: at playback start the artwork only comes from the image cache within 0.5 s,
+     * otherwise the podcast artwork is used. Load the episode's own artwork properly and replace it.
+     */
+    private void refreshEpisodeArtwork(MediaItem mediaItem) {
+        if (episodeArtworkDisposable != null) {
+            episodeArtworkDisposable.dispose();
+        }
+        long mediaId;
+        try {
+            mediaId = Long.parseLong(mediaItem.mediaId);
+        } catch (NumberFormatException e) {
+            return;
+        }
+        episodeArtworkDisposable = Maybe.fromCallable(() -> {
+            FeedMedia media = DBReader.getFeedMedia(mediaId);
+            return media == null ? null : MediaItemAdapter.withEpisodeArtwork(this, mediaItem, media);
+        })
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(updatedItem -> {
+                    if (player == null || isCasting() || lastChapterArtworkIndex != -1
+                            || player.getCurrentMediaItem() == null
+                            || !mediaItem.mediaId.equals(player.getCurrentMediaItem().mediaId)) {
+                        return;
+                    }
+                    episodeArtworkItem = updatedItem;
+                    player.replaceMediaItem(player.getCurrentMediaItemIndex(), updatedItem);
+                }, error -> Log.e(TAG, "Failed to update episode artwork", error));
     }
 
     @OptIn(markerClass = UnstableApi.class)

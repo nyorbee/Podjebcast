@@ -77,6 +77,7 @@ goes into a release.
 | **Fix:** rewind no longer goes back into a skipped intro | `SkipUtils.java`, `RewindAfterPauseUtils.java` |
 | **Fix:** continuous playback stopped when the finished episode was no longer in the queue | `PodDBAdapter.java`, `DBReader.java` |
 | **Fix:** play button shown after playback stops | `Media3PlaybackService.java` |
+| **Fix:** podcast artwork shown instead of the episode's own (notification, lock screen, car, other apps) when the episode image wasn't in the image cache within 0.5 s at playback start: the episode artwork is loaded properly in the background and replaced; failures are logged (1.2.6) | `MediaItemAdapter.withEpisodeArtwork()` + log in `loadArtworkBitmap()`, `Media3PlaybackService.refreshEpisodeArtwork()` (called from `onMediaItemTransition`) |
 
 ## Lists, queue, subscriptions, sorting
 
@@ -115,6 +116,7 @@ goes into a release.
 - [ ] Manual subscription order (list + grid)
 - [ ] Sort dialog direction buttons
 - [ ] Long episode titles: 3 lines, words not split
+- [ ] Episode with its own artwork started from the widget: notification shows the episode artwork, not the podcast one
 - [ ] Widget: scrollable and fixed variant, buttons, swipe on home screen
 - [ ] Export database → import on a clean install restores settings
 - [ ] Backup file name `PodjebcastBackup-…`

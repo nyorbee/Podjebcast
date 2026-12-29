@@ -31,6 +31,7 @@ import java.util.concurrent.TimeUnit;
 public class MediaItemAdapter {
     private static final String TAG = "MediaItemAdapter";
     private static final long CHAPTER_ARTWORK_TIMEOUT_MS = 2000;
+    private static final long EPISODE_ARTWORK_TIMEOUT_MS = 15000;
     public static final String MEDIA_ID_FEED_PREFIX = "FeedId:";
     public static final String MEDIA_ID_CONFIRM_STREAMING = "confirm_streaming";
     public static final String KEY_STREAM_URL = "stream_url";
@@ -139,6 +140,42 @@ public class MediaItemAdapter {
         return item.buildUpon().setMediaMetadata(metadataBuilder.build()).build();
     }
 
+    /**
+     * Podjebcast: loads the episode's own artwork without the cache-only limit and short timeout
+     * used at playback start. Returns null if the episode has no own artwork or it can't be loaded.
+     */
+    @Nullable
+    public static MediaItem withEpisodeArtwork(Context context, MediaItem item, FeedMedia playable) {
+        ThreadUtils.assertNotMainThread();
+        String imageLocation = ImageResourceUtils.getEpisodeListImageLocation(playable);
+        String feedImage = playable.getItem() != null && playable.getItem().getFeed() != null
+                ? playable.getItem().getFeed().getImageUrl() : null;
+        if (imageLocation == null || imageLocation.equals(feedImage)) {
+            return null;
+        }
+        Bitmap bitmap;
+        try {
+            int iconSize = (int) (128 * context.getResources().getDisplayMetrics().density);
+            bitmap = Glide.with(context)
+                    .asBitmap()
+                    .load(imageLocation)
+                    .submit(iconSize, iconSize)
+                    .get(EPISODE_ARTWORK_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        } catch (Exception e) {
+            Log.w(TAG, "Episode artwork still not loaded: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+            return null;
+        }
+        if (bitmap == null) {
+            return null;
+        }
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 80, bos);
+        MediaMetadata metadata = item.mediaMetadata.buildUpon()
+                .setArtworkData(bos.toByteArray(), MediaMetadata.PICTURE_TYPE_FRONT_COVER)
+                .build();
+        return item.buildUpon().setMediaMetadata(metadata).build();
+    }
+
     private static Bitmap loadChapterArtworkBitmap(Context context, FeedMedia playable,
                                                    int chapterIndex, int iconSize) {
         List<Chapter> chapters = playable.getChapters();
@@ -168,7 +205,8 @@ public class MediaItemAdapter {
                     .submit(iconSize, iconSize)
                     .get(500, TimeUnit.MILLISECONDS);
         } catch (Exception tr1) {
-            // fall through to try feed image
+            Log.w(TAG, "Episode artwork not loaded, using podcast artwork: "
+                    + tr1.getClass().getSimpleName() + ": " + tr1.getMessage());
         }
         if (playable.getItem() == null || playable.getItem().getFeed() == null) {
             return null;
