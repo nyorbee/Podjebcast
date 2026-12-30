@@ -1,12 +1,54 @@
+<div align="center">
+
+<img src="docs/podjebcast-icon.png" alt="Podjebcast" width="140">
+
 # Podjebcast
 
-<img src="docs/podjebcast-icon.png" alt="Podjebcast" width="128">
+**A podcast player for Android that does what you expect.**<br>
+My fork of [AntennaPod](https://github.com/AntennaPod/AntennaPod) with a Pocket&nbsp;Casts-style queue, a queue widget, smarter rewind and a pile of fixes.
 
-**Podjebcast** is my personal fork of [AntennaPod](https://github.com/AntennaPod/AntennaPod) – the great open-source podcast manager for Android – with bug fixes and options I was missing in the original. All credit for the app itself goes to the AntennaPod contributors.
+[![Latest release](https://img.shields.io/github/v/release/nyorbee/Podjebcast?label=download&color=2196F3)](https://github.com/nyorbee/Podjebcast/releases/latest)
+[![Based on AntennaPod 3.13.0](https://img.shields.io/badge/based%20on-AntennaPod%203.13.0-555)](https://github.com/AntennaPod/AntennaPod)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Android](https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white)
 
-Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod/AntennaPod/commit/69ed9d182), December 2026).
+**[⬇ Download the latest APK](https://github.com/nyorbee/Podjebcast/releases/latest)**
 
-## Changes compared to AntennaPod
+</div>
+
+## What is it?
+
+Podjebcast is a free, open-source podcast app: subscribe to any podcast by its RSS feed, download or stream episodes, keep a queue, sync your subscriptions and listening progress with gpodder.net or your own Nextcloud. No ads, no account, no tracking.
+
+It is built on AntennaPod – a great app – and changes the things I kept bumping into: how the queue works, rewinding after a pause, a widget that shows what's next, and a few bugs. It installs **next to** AntennaPod, so you can try it without losing anything.
+
+<div align="center">
+
+<img src="docs/screenshots/queue.png" alt="Queue with Now playing" width="24%"> <img src="docs/screenshots/menu.png" alt="Download and set as next" width="24%"> <img src="docs/screenshots/sort.png" alt="Sort direction" width="24%"> <img src="docs/screenshots/settings.png" alt="Rewind settings" width="24%">
+
+<sub>Illustrations of the app's screens (made for this page, sample podcasts are made up).</sub>
+
+</div>
+
+## Highlights
+
+| Feature | What it does |
+|---|---|
+| 🎧 **Queue like Pocket Casts** | The episode you're listening to sits on top as *Now playing* – also when paused. *Move to top* puts episodes right after it, playing another episode keeps the previous one right below. |
+| ⏭️ **Download and set as next** | One tap in any episode list: the episode goes right after *Now playing* and starts downloading. |
+| 📱 **Queue widget** | Current episode with big controls plus the next episodes, scrollable or fixed, with opacity and color options. |
+| ⏪ **Rewind your way** | Rewind after pause: automatic with your own steps, fixed 3–30 s, or off. Separate switch for the short rewind after notifications. |
+| 🔀 **Clear sorting** | Sort dialogs say *Newest / Oldest*, *A → Z / Z → A*… instead of a tiny arrow. |
+| 🗂️ **Manual subscription order** | Drag your podcasts into any order, in list and grid layout. |
+| 💾 **Backup with settings** | Database export also stores all settings, so a new phone is set up in one go. |
+| 🐞 **Bug fixes** | No more double rewind, no rewind from notifications during a pause, continuous playback that doesn't just stop. |
+
+<img src="docs/podjebcast-widget.png" alt="Podjebcast – queue widget" width="360">
+
+## All changes compared to AntennaPod
+
+<details>
+<summary><b>Click to expand the full list</b></summary>
 
 ### Playback (Settings → Playback)
 - **Rewind after pause** – choose automatic, off, or a fixed 3 / 5 / 10 / 15 / 20 / 30 s.
@@ -31,8 +73,6 @@ Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod
 - The menu entry "Number of columns" is now called **Layout**.
 
 ### "Podjebcast – queue" widget
-
-<img src="docs/podjebcast-widget.png" alt="Podjebcast – queue widget" width="360">
 
 A new widget (AntennaPod's player widget is still there, unchanged):
 - at the top: cover, title, time left and ⏪ ▶ ⏩ buttons with a big play button,
@@ -62,6 +102,10 @@ Settings when adding the widget (and later: long-press the widget → reconfigur
 - **About** screen: "Created by IT Guy" banner, link to this fork's source code and a note that the app is based on AntennaPod (GPL-3.0).
 - **Report bug** leads to [this repository's issues](https://github.com/nyorbee/Podjebcast/issues).
 - Removed: the "rate the app" dialog and the links to the AntennaPod forum and "Contribute" page (the AntennaPod team doesn't support this version – please report problems here, not to them).
+
+</details>
+
+For developers: every change with the files it touches is in [docs/FORK_CHANGES.md](docs/FORK_CHANGES.md).
 
 ## Installing and moving over from AntennaPod
 
@@ -93,4 +137,4 @@ Privacy: [PRIVACY.md](PRIVACY.md). The original AntennaPod README: [README-Anten
 
 ---
 
-<sub>Created by IT Guy · [GitHub](https://github.com/nyorbee) · [Facebook](https://www.facebook.com/ajtiguy)</sub>
+<sub>Created by IT Guy · [itguy.com.pl](https://itguy.com.pl) · [GitHub](https://github.com/nyorbee) · [Facebook](https://www.facebook.com/ajtiguy)</sub>
