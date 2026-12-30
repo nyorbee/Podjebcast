@@ -105,8 +105,6 @@ Settings when adding the widget (and later: long-press the widget → reconfigur
 
 </details>
 
-For developers: every change with the files it touches is in [docs/FORK_CHANGES.md](docs/FORK_CHANGES.md).
-
 ## Installing and moving over from AntennaPod
 
 Ready-made APK files are under [Releases](https://github.com/nyorbee/Podjebcast/releases). Podjebcast has its own application ID, so it installs **next to** AntennaPod.
