@@ -24,9 +24,9 @@ It is built on AntennaPod – a great app – and changes the things I kept bump
 
 <div align="center">
 
-<img src="docs/screenshots/queue.png" alt="Queue with Now playing" width="24%"> <img src="docs/screenshots/menu.png" alt="Download and set as next" width="24%"> <img src="docs/screenshots/sort.png" alt="Sort direction" width="24%"> <img src="docs/screenshots/settings.png" alt="Rewind settings" width="24%">
+<img src="docs/screenshots/queue.png" alt="Queue with Now playing" width="19%"> <img src="docs/screenshots/widget.png" alt="Queue widget on the home screen" width="19%"> <img src="docs/screenshots/menu.png" alt="Download and set as next" width="19%"> <img src="docs/screenshots/sort.png" alt="Sort direction" width="19%"> <img src="docs/screenshots/settings.png" alt="Rewind settings" width="19%">
 
-<sub>Illustrations of the app's screens (made for this page, sample podcasts are made up).</sub>
+<sub>Queue with <i>Now playing</i> · queue widget on the home screen · <i>Download and set as next</i> · sort direction · rewind settings<br>Illustrations made for this page, sample podcasts are made up.</sub>
 
 </div>
 
@@ -43,13 +43,6 @@ It is built on AntennaPod – a great app – and changes the things I kept bump
 | 💾 **Backup with settings** | Database export also stores all settings, so a new phone is set up in one go. |
 | 🐞 **Bug fixes** | No more double rewind, no rewind from notifications during a pause, continuous playback that doesn't just stop. |
 
-<div align="center">
-
-<img src="docs/podjebcast-widget.png" alt="Podjebcast – queue widget" width="360">
-
-<sub><b>The "Podjebcast – queue" home-screen widget</b>: current episode with big controls and the next episodes from the queue (illustration).</sub>
-
-</div>
 
 ## All changes compared to AntennaPod
 
