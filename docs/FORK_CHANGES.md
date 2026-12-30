@@ -59,7 +59,7 @@ goes into a release.
 | Change | Files |
 |---|---|
 | "Created by IT Guy" banner (left half → Facebook, right half → GitHub), author's website (itguy.com.pl), source code link, "Based on AntennaPod" link, copyright + GPL-3.0 summary, AntennaPod contributors, privacy policy link → our `PRIVACY.md`, Podjebcast entry in licenses | `AboutFragment.java`, `CreatedBannerPreference.java`, `about_created_banner.xml`, `created_banner_half_highlight.xml`, `drawable-nodpi/created.png`, `preferences_about.xml`, `licenses.xml` |
-| English README with credits and license; original kept | `README.md`, `README-AntennaPod.md`, `PRIVACY.md`, `docs/podjebcast-icon.png`, `docs/podjebcast-widget.png` |
+| English README with credits and license; original kept | `README.md`, `README-AntennaPod.md`, `PRIVACY.md`, `docs/podjebcast-icon.png`, `docs/screenshots/*.png` (illustrations) |
 | This file | `docs/FORK_CHANGES.md` |
 
 ## Playback
