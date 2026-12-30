@@ -26,7 +26,7 @@ It is built on AntennaPod – a great app – and changes the things I kept bump
 
 <img src="docs/screenshots/queue.png" alt="Queue with Now playing" width="15.5%"> <img src="docs/screenshots/menu.png" alt="Download and set as next" width="15.5%"> <img src="docs/screenshots/sort.png" alt="Sort direction" width="15.5%"> <img src="docs/screenshots/subs.png" alt="Manual subscription order" width="15.5%"> <img src="docs/screenshots/widget.png" alt="Queue widget on the home screen" width="15.5%"> <img src="docs/screenshots/settings.png" alt="Rewind settings" width="15.5%">
 
-<sub>Queue with <i>Now playing</i> · queue widget on the home screen · <i>Download and set as next</i> · sort direction · rewind settings<br>Illustrations made for this page, sample podcasts are made up.</sub>
+<sub>Queue with <i>Now playing</i> · <i>Download and set as next</i> · sort direction · manual subscription order · queue widget on the home screen · rewind settings<br>Sample podcasts in the screenshots are made up.</sub>
 
 </div>
 
