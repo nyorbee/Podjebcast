@@ -413,11 +413,14 @@ public final class DBReader {
      */
     @Nullable
     public static synchronized FeedItem getNextInQueue(FeedItem item) {
+        return getNextInQueue(item, UserPreferences.shouldContinueQueueAfterNonQueueEpisode());
+    }
+
+    public static synchronized FeedItem getNextInQueue(FeedItem item, boolean fallbackToFirst) {
         Log.d(TAG, "getNextInQueue() called with: " + "itemId = [" + item.getId() + "]");
         PodDBAdapter adapter = PodDBAdapter.getInstance();
         adapter.open();
-        try (FeedItemCursor cursor = new FeedItemCursor(adapter.getNextInQueue(item,
-                UserPreferences.shouldContinueQueueAfterNonQueueEpisode()))) {
+        try (FeedItemCursor cursor = new FeedItemCursor(adapter.getNextInQueue(item, fallbackToFirst))) {
             List<FeedItem> list = extractItemlistFromCursor(cursor);
             if (!list.isEmpty()) {
                 FeedItem nextItem = list.get(0);

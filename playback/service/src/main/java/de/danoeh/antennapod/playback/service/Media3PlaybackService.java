@@ -29,6 +29,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 
 import de.danoeh.antennapod.event.MessageEvent;
 import de.danoeh.antennapod.event.FeedItemEvent;
+import de.danoeh.antennapod.event.QueueEvent;
 import de.danoeh.antennapod.event.PlayerErrorEvent;
 import de.danoeh.antennapod.event.StreamingConfirmationEvent;
 import de.danoeh.antennapod.event.settings.SkipIntroEndingChangedEvent;
@@ -101,6 +102,7 @@ public class Media3PlaybackService extends MediaLibraryService {
     private Disposable chapterArtworkDisposable;
     private Disposable episodeArtworkDisposable;
     private MediaItem episodeArtworkItem;
+    private boolean currentPlayableWasPlayed;
     private int lastChapterArtworkIndex = -1;
     private long lastPositionSaveTime = 0;
     private String playedMediaId = null;
@@ -712,6 +714,7 @@ public class Media3PlaybackService extends MediaLibraryService {
     @OptIn(markerClass = UnstableApi.class)
     private void switchToPlayable(FeedMedia media) {
         currentPlayable = media;
+        currentPlayableWasPlayed = media.getItem() != null && media.getItem().isPlayed();
         playbackStartPosition = Math.max(currentPlayable.getPosition(), 0);
         playedDurationCountedUntil = playbackStartPosition;
 
@@ -959,6 +962,12 @@ public class Media3PlaybackService extends MediaLibraryService {
      */
     @UnstableApi
     private void startNextInQueue(FeedMedia media, boolean wasSkipped, boolean ended) {
+        startNextInQueue(media, wasSkipped, ended, false, UserPreferences.isFollowQueue());
+    }
+
+    @UnstableApi
+    private void startNextInQueue(FeedMedia media, boolean wasSkipped, boolean ended,
+                                  boolean leftQueue, boolean playNext) {
         if (queueLoaderDisposable != null) {
             queueLoaderDisposable.dispose();
         }
@@ -971,7 +980,7 @@ public class Media3PlaybackService extends MediaLibraryService {
         }
         int startPosition = playbackStartPosition;
         queueLoaderDisposable = Maybe.fromCallable(() -> {
-            FeedItem nextItem = DBReader.getNextInQueue(item);
+            FeedItem nextItem = leftQueue ? DBReader.getNextInQueue(item, true) : DBReader.getNextInQueue(item);
             boolean hasNext = nextItem != null && nextItem.getMedia() != null;
             updateDatabaseAfterPlayback(media, startPosition, ended, wasSkipped, hasNext);
             if (hasNext) {
@@ -993,7 +1002,7 @@ public class Media3PlaybackService extends MediaLibraryService {
                                 DBWriter.moveQueueItemToTopAsCurrent(this, nextMedia.getItem());
                             }
                             switchToPlayable(nextMedia);
-                            player.setPlayWhenReady(UserPreferences.isFollowQueue());
+                            player.setPlayWhenReady(playNext);
                             player.setMediaItem(nextMediaItem, SkipUtils.skipIntroIfNecessary(this, nextMedia));
                             player.prepare();
                             loadChaptersOfCurrentPlayable();
@@ -1013,6 +1022,56 @@ public class Media3PlaybackService extends MediaLibraryService {
                                 EventBus.getDefault().post(new MessageEvent(getString(R.string.no_following_in_queue)));
                             }
                         });
+    }
+
+    /**
+     * Podjebcast: the current episode ("Now playing") left the queue or was marked as played:
+     * move on to the next queue episode, like when it ends. Clearing the queue stops playback.
+     */
+    @UnstableApi
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    @SuppressWarnings("unused")
+    public void currentEpisodeQueueChanged(QueueEvent event) {
+        if (!canLeaveCurrentEpisode()) {
+            return;
+        }
+        boolean removed = (event.action == QueueEvent.Action.REMOVED
+                || event.action == QueueEvent.Action.IRREVERSIBLE_REMOVED)
+                && event.item != null && event.item.getId() == currentPlayable.getItemId();
+        if (removed || event.action == QueueEvent.Action.CLEARED) {
+            leaveCurrentEpisode();
+        }
+    }
+
+    @UnstableApi
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    @SuppressWarnings("unused")
+    public void currentEpisodeMarkedPlayed(FeedItemEvent event) {
+        if (!canLeaveCurrentEpisode()) {
+            return;
+        }
+        int index = FeedItemEvent.indexOfItemWithId(event.items, currentPlayable.getItemId());
+        if (index < 0) {
+            return;
+        }
+        boolean played = event.items.get(index).isPlayed();
+        if (played && !currentPlayableWasPlayed) {
+            leaveCurrentEpisode();
+        }
+        currentPlayableWasPlayed = played;
+    }
+
+    private boolean canLeaveCurrentEpisode() {
+        return player != null && currentPlayable != null && currentPlayable.getItem() != null && !isCasting()
+                && PlaybackPreferences.getCurrentlyPlayingFeedMediaId() == currentPlayable.getId()
+                && (queueLoaderDisposable == null || queueLoaderDisposable.isDisposed());
+    }
+
+    @UnstableApi
+    private void leaveCurrentEpisode() {
+        boolean wasPlaying = player.getPlayWhenReady();
+        saveCurrentPosition();
+        startNextInQueue(currentPlayable, false, false, true, wasPlaying && UserPreferences.isFollowQueue());
     }
 
     @UnstableApi

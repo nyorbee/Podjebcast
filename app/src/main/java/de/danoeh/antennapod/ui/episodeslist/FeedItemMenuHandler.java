@@ -19,7 +19,6 @@ import java.util.List;
 import de.danoeh.antennapod.R;
 import de.danoeh.antennapod.actionbutton.DownloadActionButton;
 import de.danoeh.antennapod.event.MessageEvent;
-import de.danoeh.antennapod.event.playback.PlaybackServiceEvent;
 import de.danoeh.antennapod.model.feed.Feed;
 import de.danoeh.antennapod.net.download.serviceinterface.DownloadServiceInterface;
 import de.danoeh.antennapod.storage.preferences.PlaybackPreferences;
@@ -224,12 +223,8 @@ public class FeedItemMenuHandler {
         } else if (menuItemId == R.id.reset_position) {
             selectedItem.getMedia().setPosition(0);
             if (PlaybackPreferences.getCurrentlyPlayingFeedMediaId() == selectedItem.getMedia().getId()) {
-                PlaybackPreferences.writeNoMediaPlaying();
-                EventBus.getDefault().post(new PlaybackServiceEvent(PlaybackServiceEvent.Action.SERVICE_SHUT_DOWN));
-                PlaybackController.bindToMedia3Service(context, controller -> {
-                    controller.clearMediaItems();
-                    controller.stop();
-                });
+                // Podjebcast: keep it as "Now playing", just go back to the start
+                PlaybackController.bindToMedia3Service(context, controller -> controller.seekTo(0));
             }
             DBWriter.markItemsPlayed(FeedItem.UNPLAYED, true, Collections.singletonList(selectedItem));
         } else if (menuItemId == R.id.visit_website_item) {

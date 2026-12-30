@@ -75,6 +75,13 @@ public abstract class PlaybackPreferences {
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
     }
 
+    /**
+     * Podjebcast: lets screens notice when the current episode changes or playback is closed.
+     */
+    public static boolean isCurrentlyPlayingKey(String key) {
+        return PREF_CURRENTLY_PLAYING_FEEDMEDIA_ID.equals(key);
+    }
+
     public static long getCurrentlyPlayingFeedMediaId() {
         return prefs.getLong(PREF_CURRENTLY_PLAYING_FEEDMEDIA_ID, NO_MEDIA_PLAYING);
     }

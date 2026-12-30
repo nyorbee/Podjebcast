@@ -672,6 +672,7 @@
     <string name="podjebcast_source">Podjebcast source code</string>
     <string name="podjebcast_website">Author\'s website</string>
     <string name="queue_now_playing_header">Now playing</string>
+    <string name="remove_from_now_playing_label">Remove from Now playing</string>
     <string name="queue_up_next_header">Up next</string>
     <string name="set_as_next_label">Set as next</string>
     <string name="download_and_set_as_next_label">Download and set as next</string>

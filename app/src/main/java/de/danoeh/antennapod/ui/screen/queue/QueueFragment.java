@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.util.Pair;
 import androidx.fragment.app.Fragment;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SimpleItemAnimator;
@@ -55,6 +56,9 @@ import de.danoeh.antennapod.event.EpisodeDownloadEvent;
 import de.danoeh.antennapod.event.FeedItemEvent;
 import de.danoeh.antennapod.event.FeedUpdateRunningEvent;
 import de.danoeh.antennapod.event.PlayerStatusEvent;
+import de.danoeh.antennapod.event.playback.PlaybackServiceEvent;
+import de.danoeh.antennapod.storage.preferences.PlaybackPreferences;
+import de.danoeh.antennapod.playback.service.PlaybackController;
 import de.danoeh.antennapod.event.QueueEvent;
 import de.danoeh.antennapod.event.playback.PlaybackPositionEvent;
 import de.danoeh.antennapod.ui.episodeslist.EpisodeMultiSelectActionHandler;
@@ -99,6 +103,12 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
     private Disposable disposable;
     private SwipeActions swipeActions;
     private SharedPreferences prefs;
+    private final SharedPreferences.OnSharedPreferenceChangeListener currentEpisodeListener = (sharedPrefs, key) -> {
+        // Podjebcast: show or hide "Now playing" (and the first drag handle) right away, e.g. after closing the player
+        if (PlaybackPreferences.isCurrentlyPlayingKey(key) && recyclerAdapter != null) {
+            recyclerAdapter.notifyDataSetChanged();
+        }
+    };
 
     private FloatingSelectMenu floatingSelectMenu;
     private ProgressBar progressBar;
@@ -114,6 +124,8 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
         super.onStart();
         loadItems();
         EventBus.getDefault().register(this);
+        PreferenceManager.getDefaultSharedPreferences(requireContext())
+                .registerOnSharedPreferenceChangeListener(currentEpisodeListener);
     }
 
     @Override
@@ -128,6 +140,8 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
     public void onStop() {
         super.onStop();
         EventBus.getDefault().unregister(this);
+        PreferenceManager.getDefaultSharedPreferences(requireContext())
+                .unregisterOnSharedPreferenceChangeListener(currentEpisodeListener);
         if (disposable != null) {
             disposable.dispose();
         }
@@ -394,6 +408,16 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
                 queue.add(top, queue.remove(position));
                 recyclerAdapter.notifyItemMoved(position, top);
                 DBWriter.moveQueueItemsToTop(Collections.singletonList(selectedItem));
+                return true;
+            } else if (itemId == R.id.remove_from_now_playing_item) {
+                // Podjebcast: like closing the mini player - nothing is "Now playing", the queue stays as it is
+                PlaybackController.bindToMedia3Service(requireContext(), controller -> {
+                    controller.clearMediaItems();
+                    controller.stop();
+                });
+                PlaybackPreferences.writeNoMediaPlaying();
+                EventBus.getDefault().post(new PlaybackServiceEvent(PlaybackServiceEvent.Action.SERVICE_SHUT_DOWN));
+                EventBus.getDefault().post(new PlayerStatusEvent());
                 return true;
             } else if (itemId == R.id.move_to_bottom_item) {
                 queue.add(queue.remove(position));

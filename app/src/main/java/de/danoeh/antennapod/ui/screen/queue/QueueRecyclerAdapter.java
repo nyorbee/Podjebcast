@@ -90,6 +90,11 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
         holder.isInQueue.setVisibility(View.GONE);
     }
 
+    @Override
+    protected boolean isSelectable(int pos) {
+        return !(pos == 0 && hasCurrentOnTop());
+    }
+
     /**
      * Podjebcast: the current episode (playing, or started and paused) is shown on top as "Now playing".
      */
@@ -116,6 +121,8 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
             if (hasCurrentOnTop()) {
                 if (getItem(0).getId() == getLongPressedItem().getId()) {
                     menu.findItem(R.id.move_to_bottom_item).setVisible(false);
+                    menu.findItem(R.id.multi_select).setVisible(false);
+                    menu.findItem(R.id.remove_from_now_playing_item).setVisible(true);
                 } else if (getItemCount() > 1 && getItem(1).getId() == getLongPressedItem().getId()) {
                     menu.findItem(R.id.move_to_top_item).setVisible(false);
                 }

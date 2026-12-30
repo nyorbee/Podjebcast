@@ -11,6 +11,12 @@
         android:id="@+id/move_to_bottom_item"
         android:menuCategory="container"
         android:title="@string/move_to_bottom_label" />
+
+    <item
+        android:id="@+id/remove_from_now_playing_item"
+        android:menuCategory="container"
+        android:title="@string/remove_from_now_playing_label"
+        android:visible="false" />
     <!-- rest of the menu items can be found in the generic feeditemlist_context.xml -->
 
 </menu>

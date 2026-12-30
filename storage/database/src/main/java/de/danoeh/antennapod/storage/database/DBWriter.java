@@ -608,9 +608,11 @@ public class DBWriter {
         adapter.open();
         final List<FeedItem> queue = DBReader.getQueue();
 
-        List<FeedItem> selectedItems = moveToTop ? new ArrayList<>(items) : items;
+        List<FeedItem> selectedItems = new ArrayList<>(items);
         if (moveToTop) {
             Collections.reverse(selectedItems);
+        } else if (firstFreeQueueIndex(queue) == 1) {
+            selectedItems.remove(queue.get(0));
         }
 
         boolean queueModified = false;
@@ -628,6 +630,9 @@ public class DBWriter {
         }
 
         if (queueModified) {
+            keepCurrentOnTop(queue);
+            events.clear();
+            events.add(QueueEvent.setQueue(new ArrayList<>(queue)));
             adapter.setQueue(queue);
             for (QueueEvent event : events) {
                 EventBus.getDefault().post(event);
@@ -655,6 +660,9 @@ public class DBWriter {
     }
 
     private static void keepCurrentOnTop(List<FeedItem> queue) {
+        if (UserPreferences.isQueueKeepSorted()) {
+            return;
+        }
         for (int i = 1; i < queue.size(); i++) {
             if (isCurrentMedia(queue.get(i))) {
                 queue.add(0, queue.remove(i));

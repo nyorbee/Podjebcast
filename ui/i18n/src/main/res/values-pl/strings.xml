@@ -487,6 +487,7 @@
     <string name="podjebcast_source">Kod źródłowy Podjebcast</string>
     <string name="podjebcast_website">Strona autora</string>
     <string name="queue_now_playing_header">Teraz odtwarzane</string>
+    <string name="remove_from_now_playing_label">Usuń z Teraz odtwarzane</string>
     <string name="queue_up_next_header">Następne</string>
     <string name="set_as_next_label">Ustaw jako następny</string>
     <string name="download_and_set_as_next_label">Pobierz i ustaw jako następny</string>

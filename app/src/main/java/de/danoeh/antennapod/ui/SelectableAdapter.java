@@ -67,7 +67,7 @@ public abstract class SelectableAdapter<T extends RecyclerView.ViewHolder> exten
             @Override
             public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
                 if (item.getItemId() == R.id.select_toggle) {
-                    boolean selectAll = selectedIds.size() != getItemCount();
+                    boolean selectAll = selectedIds.size() != getSelectableCount();
                     shouldSelectLazyLoadedItems = selectAll;
                     setSelected(0, getItemCount(), selectAll);
                     toggleSelectAllIcon(mode.getMenu());
@@ -139,6 +139,9 @@ public abstract class SelectableAdapter<T extends RecyclerView.ViewHolder> exten
      * @param selected true for selected state and false for unselected
      */
     public void setSelected(int pos, boolean selected) {
+        if (selected && !isSelectable(pos)) {
+            return;
+        }
         if (selected) {
             selectedIds.add(getItemId(pos));
         } else {
@@ -162,6 +165,23 @@ public abstract class SelectableAdapter<T extends RecyclerView.ViewHolder> exten
         notifyItemRangeChanged(startPos, (endPos - startPos));
     }
 
+    /**
+     * Podjebcast: lets a list keep some items out of multi-select (the queue's "Now playing").
+     */
+    protected boolean isSelectable(int pos) {
+        return true;
+    }
+
+    private int getSelectableCount() {
+        int count = 0;
+        for (int i = 0; i < getItemCount(); i++) {
+            if (isSelectable(i)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     protected void toggleSelection(int pos) {
         setSelected(pos, !isSelected(pos));
         notifyItemChanged(pos);
@@ -180,7 +200,7 @@ public abstract class SelectableAdapter<T extends RecyclerView.ViewHolder> exten
     }
 
     private void toggleSelectAllIcon(Menu menu) {
-        boolean allSelected = selectedIds.size() == getItemCount();
+        boolean allSelected = selectedIds.size() == getSelectableCount();
         menu.findItem(R.id.select_toggle).setTitle(allSelected
                 ? R.string.deselect_all_label : R.string.select_all_label);
     }
