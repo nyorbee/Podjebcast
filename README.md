@@ -17,8 +17,6 @@ Based on AntennaPod **3.13.0** (commit [`69ed9d1`](https://github.com/AntennaPod
 
 ### Queue
 - **Easier dragging** – wider drag handle; dragging starts anywhere in the strip left of the cover.
-
-### Queue
 - **Queue like Pocket Casts** – the episode you're listening to (also when paused) stays on top as *Now playing*, the rest is *Up next*. *Move to top* puts an episode right after it, and playing another episode makes it *Now playing* with the previous one right below.
 - **Download and set as next** – in the long-press menu of any episode list: puts the episode right after *Now playing* and downloads it. Already downloaded or downloading episodes are just moved (*Set as next*).
 
