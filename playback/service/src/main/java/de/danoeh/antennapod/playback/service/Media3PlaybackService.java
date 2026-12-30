@@ -621,8 +621,8 @@ public class Media3PlaybackService extends MediaLibraryService {
                                 return;
                             }
                             media.setPosition((int) player.getCurrentPosition());
-                            if (media.getItem() != null && !media.getItem().isTagged(FeedItem.TAG_QUEUE)) {
-                                DBWriter.addQueueItem(this, media.getItem());
+                            if (media.getItem() != null) {
+                                DBWriter.moveQueueItemToTopAsCurrent(this, media.getItem());
                             }
                             switchToPlayable(media);
                             loadChaptersOfCurrentPlayable();
@@ -988,6 +988,9 @@ public class Media3PlaybackService extends MediaLibraryService {
                             final MediaItem nextMediaItem = pair.second;
                             if (player == null || confirmStreamingIfNeeded(nextMedia)) {
                                 return;
+                            }
+                            if (nextMedia.getItem() != null) {
+                                DBWriter.moveQueueItemToTopAsCurrent(this, nextMedia.getItem());
                             }
                             switchToPlayable(nextMedia);
                             player.setPlayWhenReady(UserPreferences.isFollowQueue());

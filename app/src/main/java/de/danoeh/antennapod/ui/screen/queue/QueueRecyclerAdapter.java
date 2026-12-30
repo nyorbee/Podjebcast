@@ -9,6 +9,7 @@ import android.view.View;
 
 import androidx.fragment.app.FragmentActivity;
 import de.danoeh.antennapod.R;
+import de.danoeh.antennapod.playback.service.PlaybackStatus;
 import de.danoeh.antennapod.ui.episodeslist.EpisodeItemListAdapter;
 import de.danoeh.antennapod.storage.preferences.UserPreferences;
 import de.danoeh.antennapod.ui.swipeactions.SwipeActions;
@@ -38,7 +39,7 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
     @Override
     @SuppressLint("ClickableViewAccessibility")
     protected void afterBindViewHolder(EpisodeItemViewHolder holder, int pos) {
-        if (!dragDropEnabled) {
+        if (!dragDropEnabled || (pos == 0 && hasCurrentOnTop())) {
             holder.dragHandle.setVisibility(View.GONE);
             holder.dragHandle.setOnTouchListener(null);
             holder.coverHolder.setOnTouchListener(null);
@@ -89,6 +90,14 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
         holder.isInQueue.setVisibility(View.GONE);
     }
 
+    /**
+     * Podjebcast: the current episode (playing, or started and paused) is shown on top as "Now playing".
+     */
+    public boolean hasCurrentOnTop() {
+        return getItemCount() > 0 && !UserPreferences.isQueueKeepSorted()
+                && PlaybackStatus.isPlaying(getItem(0).getMedia());
+    }
+
     @Override
     public void onCreateContextMenu(final ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         MenuInflater inflater = getActivity().getMenuInflater();
@@ -103,6 +112,13 @@ public class QueueRecyclerAdapter extends EpisodeItemListAdapter {
             }
             if (getItem(getItemCount() - 1).getId() == getLongPressedItem().getId() || keepSorted) {
                 menu.findItem(R.id.move_to_bottom_item).setVisible(false);
+            }
+            if (hasCurrentOnTop()) {
+                if (getItem(0).getId() == getLongPressedItem().getId()) {
+                    menu.findItem(R.id.move_to_bottom_item).setVisible(false);
+                } else if (getItemCount() > 1 && getItem(1).getId() == getLongPressedItem().getId()) {
+                    menu.findItem(R.id.move_to_top_item).setVisible(false);
+                }
             }
         } else {
             menu.findItem(R.id.move_to_top_item).setVisible(false);

@@ -87,6 +87,8 @@ goes into a release.
 | Manual order of subscriptions (`FeedOrder.MANUAL` = 4), menu entry "Manual order", drag in list and grid, arrange mode with "Done" Snackbar | `FeedOrder.java`, `DBReader.java`, `UserPreferences.getManualFeedOrder()`, `FeedSortDialog.java`, `SubscriptionFragment.java`, `SubscriptionsRecyclerAdapter.java`, `menu/subscriptions.xml` |
 | "Number of columns" renamed to "Layout" | `strings.xml`, `menu/subscriptions.xml` |
 | Episode titles in lists: up to 3 lines instead of 2, no hyphenation (no "pod-cast" breaks) (1.2.5) | `ui/common/src/main/res/values/styles.xml` (`AntennaPod.TextView.FeedListItemPrimaryTitle`), `EpisodeItemViewHolder.java` (`HYPHENATION_FREQUENCY_NONE`) |
+| Queue like Pocket Casts (1.2.7): the current episode (playing, or started and paused) always stays on top as "Now playing" (card + header), the rest under "Up next"; Move to top (menu, gesture, multi-select) puts episodes right below it; playing another episode puts it on top and the previous current right below; Enqueue location Front/Random and undo never go above it; manual sort keeps it on top; drag can't move it or above it; not applied while "Keep sorted" is on | `DBWriter` (`isCurrentMedia`, `firstFreeQueueIndex`, `keepCurrentOnTop`, `moveQueueItemToTopAsCurrent`, `addQueueItemAsNext`, `placeInQueue`, changes in `addQueueItem`, `addQueueItemAt`, `moveQueueItem`, `moveQueueItemsSynchronous`, `reorderQueue`), `Media3PlaybackService` (pins the current episode instead of `addQueueItem`), `QueueSectionDecoration.java` (new), `QueueRecyclerAdapter.hasCurrentOnTop()`, `QueueFragment` (decoration, drag guard, move to top), strings `queue_now_playing_header`, `queue_up_next_header` |
+| "Download and set as next" / "Set as next" in the episode long-press menu of every episode list (1.2.7): puts the episode right below "Now playing" and downloads it if needed; an already downloading/downloaded episode is only moved | `feeditemlist_context.xml` (`set_as_next_item`), `FeedItemMenuHandler`, `DBWriter.addQueueItemAsNext()`, strings `set_as_next_label`, `download_and_set_as_next_label` |
 | Sort dialogs: direction chosen with labelled buttons (Newest / Oldest, A → Z / Z → A …) instead of an arrow (1.2.4) | `ItemSortDialog.java`, `sort_dialog.xml`, strings `sort_dir_*` |
 
 ## Queue widget ("Podjebcast – queue")
@@ -116,6 +118,7 @@ goes into a release.
 - [ ] Manual subscription order (list + grid)
 - [ ] Sort dialog direction buttons
 - [ ] Long episode titles: 3 lines, words not split
+- [ ] Queue: "Now playing" card on top (also when paused); Move to top goes below it; Play on 3rd item -> it goes on top, previous one right below; "Set as next" from a podcast list; widget list does not show the current episode twice
 - [ ] Episode with its own artwork started from the widget: notification shows the episode artwork, not the podcast one
 - [ ] Widget: scrollable and fixed variant, buttons, swipe on home screen
 - [ ] Export database → import on a clean install restores settings

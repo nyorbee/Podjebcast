@@ -352,10 +352,11 @@ public class DBWriter {
             if (!itemListContains(queue, itemId)) {
                 FeedItem item = DBReader.getFeedItem(itemId);
                 if (item != null) {
-                    queue.add(index, item);
+                    int insertIndex = isCurrentMedia(item) ? index : Math.max(index, firstFreeQueueIndex(queue));
+                    queue.add(insertIndex, item);
                     adapter.setQueue(queue);
                     item.addTag(FeedItem.TAG_QUEUE);
-                    EventBus.getDefault().post(QueueEvent.added(item, index));
+                    EventBus.getDefault().post(QueueEvent.added(item, insertIndex));
                     EventBus.getDefault().post(new FeedItemEvent(Collections.singletonList(item), false));
                     if (item.isNew()) {
                         DBWriter.markItemsPlayed(FeedItem.UNPLAYED, false, Collections.singletonList(item));
@@ -392,6 +393,7 @@ public class DBWriter {
                     new ItemEnqueuePositionCalculator(UserPreferences.getEnqueueLocation());
             FeedMedia currentlyPlaying = DBReader.getFeedMedia(PlaybackPreferences.getCurrentlyPlayingFeedMediaId());
             int insertPosition = positionCalculator.calcPosition(queue, currentlyPlaying);
+            insertPosition = Math.max(insertPosition, firstFreeQueueIndex(queue));
             for (FeedItem item : items) {
                 if (itemListContains(queue, item.getId())) {
                     continue;
@@ -566,14 +568,18 @@ public class DBWriter {
      *                        false if the caller wants to avoid unexpected updates of the GUI.
      * @throws IndexOutOfBoundsException if (to < 0 || to >= queue.size()) || (from < 0 || from >= queue.size())
      */
-    public static Future<?> moveQueueItem(final int from, final int to, final boolean broadcastUpdate) {
+    public static Future<?> moveQueueItem(final int from, final int toIndex, final boolean broadcastUpdate) {
         return runOnDbThread(() -> {
             final PodDBAdapter adapter = PodDBAdapter.getInstance();
             adapter.open();
             final List<FeedItem> queue = DBReader.getQueue();
+            int to = toIndex;
 
             if (from >= 0 && from < queue.size() && to >= 0 && to < queue.size()) {
                 final FeedItem item = queue.remove(from);
+                if (!isCurrentMedia(item)) {
+                    to = Math.max(to, firstFreeQueueIndex(queue));
+                }
                 queue.add(to, item);
 
                 adapter.setQueue(queue);
@@ -612,9 +618,10 @@ public class DBWriter {
 
         queue.removeAll(selectedItems);
         events.add(QueueEvent.setQueue(queue));
+        final int topIndex = firstFreeQueueIndex(queue);
 
         for (FeedItem item : selectedItems) {
-            int newIndex = moveToTop ? 0 : queue.size();
+            int newIndex = moveToTop ? topIndex : queue.size();
             queue.add(newIndex, item);
             events.add(QueueEvent.moved(item, newIndex));
             queueModified = true;
@@ -627,6 +634,77 @@ public class DBWriter {
             }
         } else {
             Log.w(TAG, "moveToTop: " + moveToTop +  " - Queue was not modified.");
+        }
+        adapter.close();
+    }
+
+    /**
+     * Podjebcast: the current episode (playing, or started and paused) always stays on top of the queue,
+     * like "Now playing" in Pocket Casts. Not applied while the queue is kept sorted.
+     */
+    private static boolean isCurrentMedia(FeedItem item) {
+        return item != null && item.getMedia() != null
+                && item.getMedia().getId() == PlaybackPreferences.getCurrentlyPlayingFeedMediaId();
+    }
+
+    private static int firstFreeQueueIndex(List<FeedItem> queue) {
+        if (UserPreferences.isQueueKeepSorted()) {
+            return 0;
+        }
+        return !queue.isEmpty() && isCurrentMedia(queue.get(0)) ? 1 : 0;
+    }
+
+    private static void keepCurrentOnTop(List<FeedItem> queue) {
+        for (int i = 1; i < queue.size(); i++) {
+            if (isCurrentMedia(queue.get(i))) {
+                queue.add(0, queue.remove(i));
+                return;
+            }
+        }
+    }
+
+    /**
+     * Podjebcast: puts the episode that just became the current one on top of the queue.
+     * The previous current episode ends up right below it.
+     */
+    public static Future<?> moveQueueItemToTopAsCurrent(final Context context, final FeedItem item) {
+        if (UserPreferences.isQueueKeepSorted()) {
+            return item.isTagged(FeedItem.TAG_QUEUE) ? runOnDbThread(() -> { }) : addQueueItem(context, item);
+        }
+        return runOnDbThread(() -> placeInQueue(item, 0));
+    }
+
+    /**
+     * Podjebcast: puts an episode right below the current one ("set as next").
+     */
+    public static Future<?> addQueueItemAsNext(final Context context, final FeedItem item) {
+        if (UserPreferences.isQueueKeepSorted()) {
+            return addQueueItem(context, item);
+        }
+        return runOnDbThread(() -> placeInQueue(item, -1));
+    }
+
+    private static void placeInQueue(FeedItem item, int index) {
+        final PodDBAdapter adapter = PodDBAdapter.getInstance();
+        adapter.open();
+        final List<FeedItem> queue = DBReader.getQueue();
+        int oldIndex = FeedItemEvent.indexOfItemWithId(queue, item.getId());
+        if (oldIndex >= 0) {
+            queue.remove(oldIndex);
+        }
+        int newIndex = index >= 0 ? index : firstFreeQueueIndex(queue);
+        if (oldIndex != newIndex) {
+            queue.add(newIndex, item);
+            adapter.setQueue(queue);
+            item.addTag(FeedItem.TAG_QUEUE);
+            EventBus.getDefault().post(oldIndex >= 0
+                    ? QueueEvent.moved(item, newIndex) : QueueEvent.added(item, newIndex));
+            if (oldIndex < 0) {
+                EventBus.getDefault().post(new FeedItemEvent(Collections.singletonList(item), false));
+                if (item.isNew()) {
+                    DBWriter.markItemsPlayed(FeedItem.UNPLAYED, false, Collections.singletonList(item));
+                }
+            }
         }
         adapter.close();
     }
@@ -927,6 +1005,7 @@ public class DBWriter {
             final List<FeedItem> queue = DBReader.getQueue();
 
             permutor.reorder(queue);
+            keepCurrentOnTop(queue);
             adapter.setQueue(queue);
             if (broadcastUpdate) {
                 EventBus.getDefault().post(QueueEvent.sorted(queue));

@@ -486,6 +486,10 @@
   <string name="about_pref">O aplikacji</string>
     <string name="podjebcast_source">Kod źródłowy Podjebcast</string>
     <string name="podjebcast_website">Strona autora</string>
+    <string name="queue_now_playing_header">Teraz odtwarzane</string>
+    <string name="queue_up_next_header">Następne</string>
+    <string name="set_as_next_label">Ustaw jako następny</string>
+    <string name="download_and_set_as_next_label">Pobierz i ustaw jako następny</string>
     <string name="sort_dir_newest">Najnowsze</string>
     <string name="sort_dir_oldest">Najstarsze</string>
     <string name="sort_dir_a_z">A → Z</string>

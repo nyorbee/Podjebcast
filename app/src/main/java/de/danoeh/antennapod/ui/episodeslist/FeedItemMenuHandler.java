@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.List;
 
 import de.danoeh.antennapod.R;
+import de.danoeh.antennapod.actionbutton.DownloadActionButton;
 import de.danoeh.antennapod.event.MessageEvent;
 import de.danoeh.antennapod.event.playback.PlaybackServiceEvent;
 import de.danoeh.antennapod.model.feed.Feed;
@@ -73,6 +74,8 @@ public class FeedItemMenuHandler {
         boolean canRemoveFavorite = false;
         boolean canShowTranscript = false;
         boolean canShowSocialInteract = false;
+        boolean canSetAsNext = false;
+        boolean needsDownload = false;
 
         for (FeedItem item : selectedItems) {
             final boolean hasMedia = item.getMedia() != null;
@@ -93,6 +96,9 @@ public class FeedItemMenuHandler {
             canRemoveFavorite |= item.isTagged(FeedItem.TAG_FAVORITE);
             canShowTranscript |= item.hasTranscript();
             canShowSocialInteract |= item.getSocialInteractUrl() != null;
+            canSetAsNext |= hasMedia && !PlaybackStatus.isPlaying(item.getMedia());
+            needsDownload |= hasMedia && !item.getMedia().isDownloaded() && !isDownloading
+                    && !item.getFeed().isLocalFeed();
         }
 
         if (selectedItems.size() > 1) {
@@ -100,6 +106,7 @@ public class FeedItemMenuHandler {
             canShare = false;
             canShowTranscript = false;
             canShowSocialInteract = false;
+            canSetAsNext = false;
             if (canAddFavorite) {
                 canRemoveFavorite = false;
             }
@@ -108,6 +115,9 @@ public class FeedItemMenuHandler {
         setItemVisibility(menu, R.id.skip_episode_item, canSkip);
         setItemVisibility(menu, R.id.remove_from_queue_item, canRemoveFromQueue);
         setItemVisibility(menu, R.id.add_to_queue_item, canAddToQueue);
+        setItemVisibility(menu, R.id.set_as_next_item, canSetAsNext);
+        setItemTitle(menu, R.id.set_as_next_item,
+                needsDownload ? R.string.download_and_set_as_next_label : R.string.set_as_next_label);
         setItemVisibility(menu, R.id.visit_website_item, canVisitWebsite);
         setItemVisibility(menu, R.id.share_item, canShare);
         setItemVisibility(menu, R.id.remove_inbox_item, canRemoveFromInbox);
@@ -198,6 +208,13 @@ public class FeedItemMenuHandler {
                     .handleAction(Collections.singletonList(selectedItem));
         } else if (menuItemId == R.id.add_to_queue_item) {
             DBWriter.addQueueItem(context, selectedItem);
+        } else if (menuItemId == R.id.set_as_next_item) {
+            DBWriter.addQueueItemAsNext(context, selectedItem);
+            FeedMedia media = selectedItem.getMedia();
+            if (media != null && !media.isDownloaded() && !selectedItem.getFeed().isLocalFeed()
+                    && !DownloadServiceInterface.get().isDownloadingEpisode(media.getDownloadUrl())) {
+                new DownloadActionButton(selectedItem).onClick(context);
+            }
         } else if (menuItemId == R.id.remove_from_queue_item) {
             DBWriter.removeQueueItem(context, true, selectedItem);
         } else if (menuItemId == R.id.add_to_favorites_item) {

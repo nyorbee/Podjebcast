@@ -390,8 +390,9 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
         final int itemId = item.getItemId();
         if (!recyclerAdapter.inActionMode()) {
             if (itemId == R.id.move_to_top_item) {
-                queue.add(0, queue.remove(position));
-                recyclerAdapter.notifyItemMoved(position, 0);
+                int top = recyclerAdapter.hasCurrentOnTop() && position > 0 ? 1 : 0;
+                queue.add(top, queue.remove(position));
+                recyclerAdapter.notifyItemMoved(position, top);
                 DBWriter.moveQueueItemsToTop(Collections.singletonList(selectedItem));
                 return true;
             } else if (itemId == R.id.move_to_bottom_item) {
@@ -466,6 +467,7 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
         };
         recyclerAdapter.setOnSelectModeListener(this);
         recyclerView.setAdapter(recyclerAdapter);
+        recyclerView.addItemDecoration(new QueueSectionDecoration(requireContext(), recyclerAdapter));
 
         swipeRefreshLayout = root.findViewById(R.id.swipeRefresh);
         swipeRefreshLayout.setDistanceToTriggerSync(getResources().getInteger(R.integer.swipe_refresh_distance));
@@ -688,6 +690,9 @@ public class QueueFragment extends Fragment implements MaterialToolbar.OnMenuIte
             int to = target.getBindingAdapterPosition();
             Log.d(TAG, "move(" + from + ", " + to + ") in memory");
             if (queue == null || from >= queue.size() || to >= queue.size() || from < 0 || to < 0) {
+                return false;
+            }
+            if ((from == 0 || to == 0) && recyclerAdapter.hasCurrentOnTop()) {
                 return false;
             }
             queue.add(to, queue.remove(from));
