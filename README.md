@@ -43,7 +43,13 @@ It is built on AntennaPod – a great app – and changes the things I kept bump
 | 💾 **Backup with settings** | Database export also stores all settings, so a new phone is set up in one go. |
 | 🐞 **Bug fixes** | No more double rewind, no rewind from notifications during a pause, continuous playback that doesn't just stop. |
 
+<div align="center">
+
 <img src="docs/podjebcast-widget.png" alt="Podjebcast – queue widget" width="360">
+
+<sub><b>The "Podjebcast – queue" home-screen widget</b>: current episode with big controls and the next episodes from the queue (illustration).</sub>
+
+</div>
 
 ## All changes compared to AntennaPod
 
