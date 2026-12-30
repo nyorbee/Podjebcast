@@ -19,7 +19,7 @@ import de.danoeh.antennapod.ui.common.ThemeUtils;
 
 /**
  * Podjebcast: shows the current episode on top of the queue as "Now playing" (on a card),
- * and the rest of the queue under an "Up next" header, like Pocket Casts.
+ * and the rest of the queue under an "Up next" header.
  */
 public class QueueSectionDecoration extends RecyclerView.ItemDecoration {
     private final QueueRecyclerAdapter adapter;

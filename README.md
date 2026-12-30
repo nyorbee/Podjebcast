@@ -5,7 +5,7 @@
 # Podjebcast
 
 **A podcast player for Android that does what you expect.**<br>
-My fork of [AntennaPod](https://github.com/AntennaPod/AntennaPod) with a Pocket&nbsp;Casts-style queue, a queue widget, smarter rewind and a pile of fixes.
+My fork of [AntennaPod](https://github.com/AntennaPod/AntennaPod) with a "Now playing" queue, a queue widget, smarter rewind and a pile of fixes.
 
 [![Latest release](https://img.shields.io/github/v/release/nyorbee/Podjebcast?label=download&color=2196F3)](https://github.com/nyorbee/Podjebcast/releases/latest)
 [![Based on AntennaPod 3.13.0](https://img.shields.io/badge/based%20on-AntennaPod%203.13.0-555)](https://github.com/AntennaPod/AntennaPod)
@@ -34,7 +34,7 @@ It is built on AntennaPod – a great app – and changes the things I kept bump
 
 | Feature | What it does |
 |---|---|
-| 🎧 **Queue like Pocket Casts** | The episode you're listening to sits on top as *Now playing* – also when paused. *Move to top* puts episodes right after it, playing another episode keeps the previous one right below. |
+| 🎧 **"Now playing" in the queue** | The episode you're listening to sits on top as *Now playing* – also when paused. *Move to top* puts episodes right after it, playing another episode keeps the previous one right below. |
 | ⏭️ **Download and set as next** | One tap in any episode list: the episode goes right after *Now playing* and starts downloading. |
 | 📱 **Queue widget** | Current episode with big controls plus the next episodes, scrollable or fixed, with opacity and color options. |
 | ⏪ **Rewind your way** | Rewind after pause: automatic with your own steps, fixed 3–30 s, or off. Separate switch for the short rewind after notifications. |
@@ -59,7 +59,7 @@ It is built on AntennaPod – a great app – and changes the things I kept bump
 
 ### Queue
 - **Easier dragging** – wider drag handle; dragging starts anywhere in the strip left of the cover.
-- **Queue like Pocket Casts** – the episode you're listening to (also when paused) stays on top as *Now playing*, the rest is *Up next*. *Move to top* puts an episode right after it, and playing another episode makes it *Now playing* with the previous one right below.
+- **"Now playing" in the queue** – the episode you're listening to (also when paused) stays on top as *Now playing*, the rest is *Up next*. *Move to top* puts an episode right after it, and playing another episode makes it *Now playing* with the previous one right below.
 - **Download and set as next** – in the long-press menu of any episode list: puts the episode right after *Now playing* and downloads it. Already downloaded or downloading episodes are just moved (*Set as next*).
 
 ### Episode lists

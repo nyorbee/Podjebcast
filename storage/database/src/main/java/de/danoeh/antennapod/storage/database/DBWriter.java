@@ -645,7 +645,7 @@ public class DBWriter {
 
     /**
      * Podjebcast: the current episode (playing, or started and paused) always stays on top of the queue,
-     * like "Now playing" in Pocket Casts. Not applied while the queue is kept sorted.
+     * as "Now playing". Not applied while the queue is kept sorted.
      */
     private static boolean isCurrentMedia(FeedItem item) {
         return item != null && item.getMedia() != null
