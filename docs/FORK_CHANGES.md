@@ -42,7 +42,7 @@ goes into a release.
 |---|---|
 | App ID `pl.nyorbee.podjebcast`, provider authority, version `X (AntennaPod 3.13.0)` | `app/build.gradle` |
 | App name "Podjebcast" / "Podjebcast Debug" | `common.gradle` |
-| Own icon (normal, debug, monochrome) | `ui/common/src/*/res/mipmap-*/ic_launcher*.png` |
+| Own icon (normal, debug, monochrome) – pixel mic from the "Podcasty" cover, taller capsule (42×26 grid, 1.2.8) | `ui/common/src/*/res/mipmap-*/ic_launcher*.png`, `docs/podjebcast-icon.png` |
 | Own teaser picture (About) | `ui/common/src/main/res/drawable-nodpi/teaser.webp` |
 | User-Agent `Podjebcast/<version>` | `ClientConfigurator.java`, `net/common/.../UserAgentInterceptor.java` |
 | "AntennaPod" → "Podjebcast" in texts, file names (backup `PodjebcastBackup-…`, OPML/HTML export, `PodjebcastEcho.png`, clipboard labels, feed repair messages) | `ui/i18n/.../values*/strings.xml`, `DatabaseExporter.java`, `AutomaticDatabaseExportWorker.java`, `OpmlWriter.java`, `html-export-template.html`, `ImportExportPreferencesFragment.java`, `FinalShareScreen.java`, `CoverFragment.java`, `ShownotesWebView.java`, `FeedDatabaseWriter.java` |
@@ -59,7 +59,7 @@ goes into a release.
 | Change | Files |
 |---|---|
 | "Created by IT Guy" banner (left half → Facebook, right half → GitHub), author's website (itguy.com.pl), source code link, "Based on AntennaPod" link, copyright + GPL-3.0 summary, AntennaPod contributors, privacy policy link → our `PRIVACY.md`, Podjebcast entry in licenses | `AboutFragment.java`, `CreatedBannerPreference.java`, `about_created_banner.xml`, `created_banner_half_highlight.xml`, `drawable-nodpi/created.png`, `preferences_about.xml`, `licenses.xml` |
-| English README with credits and license; original kept | `README.md`, `README-AntennaPod.md`, `PRIVACY.md`, `docs/podjebcast-icon.png`, `docs/screenshots/*.png` (illustrations) |
+| English README with credits and license; original kept | `README.md`, `README-AntennaPod.md`, `PRIVACY.md`, `docs/podjebcast-icon.png`, `docs/screenshots/*.png` (sample podcasts made up) |
 | This file | `docs/FORK_CHANGES.md` |
 
 ## Playback
