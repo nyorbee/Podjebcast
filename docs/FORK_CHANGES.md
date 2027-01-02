@@ -53,6 +53,7 @@ goes into a release.
 | "AntennaPod" → "Podjebcast" in all translations (texts only) | `ui/i18n/src/main/res/values-*/strings.xml` (45 files) |
 | Build tools: AGP 9.5.3, Gradle 9.6.0, daemon JVM | `gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`, `gradle/gradle-daemon-jvm.properties` |
 | Ignored build outputs (`app/free/`, `app/play/`, `*.patch`) | `.gitignore` |
+| No `android:autoVerify` on the antennapod.org and subscribeonandroid.com link filters (we can't verify domains that aren't ours; Play flagged them). Links still open via the app chooser (1.2.10) | `app/src/main/AndroidManifest.xml` (4 `<intent-filter>` of `MainActivity`) |
 
 ## About, license, docs
 
